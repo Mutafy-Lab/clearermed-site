@@ -1,11 +1,28 @@
 # ClearerMed (https://clearermed.com/)
-> Independent Malaysia & Singapore family health checkup checklist, 2026 fair-price benchmark, and official NPRA/MDA/HSA/BPOM product verification guide. Zero login, zero personal data collected.
 
-## Core Tools & Guides
-- [3-Tap Family Health Check & Fair-Price Finder](https://clearermed.com/): Zero-typing 3-tap chooser (Parents 55+ / Myself 25-54, Malaysia RM / Singapore S$, Yearly / Sugar / BP & Cholesterol / Home Monitor) showing what's worth doing vs clinic upsells to skip + 1-tap WhatsApp family checklist share.
-- [Malaysia Parents 55+ Blood Test Guide 2026](https://clearermed.com/my-parents-checkup/): Pathlab (RM94-RM110), BP Healthcare (RM100-RM400), Klinik Kesihatan (RM1) fair prices and why symptom-free seniors can skip broad tumour-marker upsells.
+> Independent Malaysia & Singapore 2026 family health screening fair-price guide, upsell filter, and official NPRA/MDA/HSA/BPOM product verification directory. **Start keyless — zero API key, zero login, zero personal health data collected (15 free calls/day per IP).**
+
+## Try Now Without an API Key (Agent Quickstart)
+
+- **Get 2026 MY/SG family health screening checklist, fair prices & upsells to skip:**
+```bash
+curl "https://api.clearermed.com/v1/guide?country=MY&who=parents&goal=annual"
+```
+- **Get official MY NPRA / MDA, SG HSA & ID BPOM supplement verification portals:**
+```bash
+curl "https://api.clearermed.com/v1/verify-links"
+```
+
+## Agent Docs
+- [Keyless API Guide](https://clearermed.com/keyless.md): Parameters (`country=MY|SG`, `who=parents|myself`, `goal=annual|sugar|heart|home`) and response format.
+- [Agent Auth & Full Pack](https://clearermed.com/auth.md): $9 printable 15-lab family pack and $0 co-branded clinic patient links.
+- [Machine Tool Manifest](https://api.clearermed.com/v1/keyless): JSON tool manifest.
+
+## Core Web Guides
+- [3-Tap Family Health Check & Fair-Price Finder](https://clearermed.com/): Zero-typing chooser with 1-tap WhatsApp family checklist share.
+- [Malaysia Parents 55+ Blood Test Guide 2026](https://clearermed.com/my-parents-checkup/): Pathlab (RM94–RM110), BP Healthcare (RM100–RM220), Klinik Kesihatan (RM1) vs RM400+ tumour-marker upsells.
 - [Singapore Screen for Life & Screening Prices 2026](https://clearermed.com/sg-screen-for-life/): MOH Screen for Life (S$0 Pioneer, S$2 Merdeka/CHAS, S$5 Citizens) vs Minmed (S$110) and Raffles (S$138).
-- [Verify Supplements & BP Monitors (NPRA / MDA / HSA / BPOM)](https://clearermed.com/check-supplement-npra-hsa/): Direct official government registry search links and 4 counterfeit/adulteration red flags.
+- [Verify Supplements & BP Monitors (NPRA / MDA / HSA / BPOM)](https://clearermed.com/check-supplement-npra-hsa/): Direct official government search links and 4 counterfeit red flags.
 
 ## Contact
 - Email: hello@clearermed.com

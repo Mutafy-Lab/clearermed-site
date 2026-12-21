@@ -1,0 +1,29 @@
+{
+  "service": "ClearerMed Keyless Agent API",
+  "domain": "clearermed.com",
+  "api_base": "https://api.clearermed.com",
+  "auth_required": false,
+  "keyless_daily_limit": 15,
+  "docs": "https://clearermed.com/keyless.md",
+  "llms_txt": "https://clearermed.com/llms.txt",
+  "endpoints": [
+    {
+      "method": "GET",
+      "path": "/v1/guide",
+      "params": [
+        "country=MY|SG",
+        "who=parents|myself",
+        "goal=annual|sugar|heart|home"
+      ],
+      "description": "2026 MY/SG family health check fair prices, tests worth doing vs upsells to skip, and WhatsApp share URL."
+    },
+    {
+      "method": "GET",
+      "path": "/v1/verify-links",
+      "params": [],
+      "description": "Official MY NPRA QUEST3+, MDA MDAR, SG HSA Safety Alerts, and ID Cek BPOM verification portals + counterfeit red flags."
+    }
+  ],
+  "upgrade_url": "https://buy.polar.sh/polar_cl_r5dRSSvBy96gA8aMPDTqVVzGlXgUaYdjHjcA10WNjn3",
+  "contact": "hello@clearermed.com"
+}
