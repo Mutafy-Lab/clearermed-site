@@ -1,0 +1,7 @@
+# ClearerMed
+
+> Independent MY & SG Pre-Health Check, browser-local blood biomarker explainer, 2026 lab screening & CGM price comparator, and NPRA/MDA/HSA/BPOM registry verifier.
+
+- Canonical URL: https://clearermed.com/
+- Privacy: 100% browser-local (zero personal health data uploaded, PDPA safe).
+- White-label free clinic link generator: https://clearermed.com/#pClinic
