@@ -10,8 +10,7 @@
 
   function basePrefix() {
     var p = window.location.pathname;
-    if (/\/source\/[^/]+\/?/.test(p)) return "../../";
-    if (/\/(source|profit|3d-print|pro-csv|currency-converter|landmarks|shopee-my|shopee-sg|shopee-id|shopee-th|shopee-ph|shopee-vn|tiktok-shop|1688-landed-cost|aeo-audit|my-sg-payroll|scrapling-mcp|actors|health-check)\/?/.test(p)) {
+    if (/\/(my-parents-checkup|sg-screen-for-life|check-supplement-npra-hsa|variants|variants-east)\/?/.test(p)) {
       return "../";
     }
     return "./";
@@ -160,7 +159,10 @@
       var slug = href.split("/source/")[1].replace(/\/.*$/, "");
       return ["click", "source_" + slug, txt || slug];
     }
-    if (/^https?:\/\//i.test(href) && href.indexOf("mutafy-lab.github.io") === -1) {
+    if (/^https?:\/\/wa\.me\//i.test(href)) {
+      return ["click", "cta_whatsapp_family_share", txt || "Send Checklist to Family WhatsApp"];
+    }
+    if (/^https?:\/\//i.test(href) && href.indexOf("clearermed.com") === -1) {
       return ["outbound", "out_" + href.replace(/^https?:\/\//, "").split("/")[0].slice(0, 48), txt || href];
     }
     var key = id || (el.getAttribute && el.getAttribute("data-track")) || (href ? "nav_" + href.replace(/[^a-z0-9]+/gi, "_").slice(0, 40) : "btn_" + txt.toLowerCase().replace(/[^a-z0-9]+/g, "_").slice(0, 40));

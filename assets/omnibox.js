@@ -11,8 +11,7 @@
 
   function basePrefix() {
     var p = window.location.pathname;
-    if (/\/source\/[^/]+\/?/.test(p)) return "../../";
-    if (/\/(source|profit|3d-print|pro-csv|currency-converter|landmarks|shopee-my|shopee-sg|shopee-id|shopee-th|shopee-ph|shopee-vn|tiktok-shop|1688-landed-cost|aeo-audit|my-sg-payroll|scrapling-mcp|actors|health-check)\/?/.test(p)) {
+    if (/\/(my-parents-checkup|sg-screen-for-life|check-supplement-npra-hsa|variants|variants-east)\/?/.test(p)) {
       return "../";
     }
     return "./";
