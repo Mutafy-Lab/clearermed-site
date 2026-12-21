@@ -3,18 +3,22 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width,initial-scale=1" />
-  <title>ClearerMed — Calm, Independent MY &amp; SG Pre-Health Check &amp; Screening Comparator</title>
-  <meta name="description" content="Free, 100% browser-local Malaysia &amp; Singapore pre-health check: decode HbA1c, lipid &amp; uric-acid numbers in plain language, compare 2026 Pathlab/BP/Minmed/Raffles prices, verify NPRA/MDA/HSA/BPOM codes, and create free white-label clinic links." />
+  <title>ClearerMed — Care for the People You Love, Without the Guesswork (MY &amp; SG)</title>
+  <meta name="description" content="Free 100% browser-local Malaysia &amp; Singapore pre-health guide: decode blood reports in plain language, compare 2026 Pathlab, BP, Minmed &amp; Raffles screening prices, and verify NPRA MAL, MDA, HSA &amp; BPOM codes." />
   <link rel="canonical" href="https://clearermed.com/" />
   <meta property="og:site_name" content="ClearerMed" />
   <meta property="og:type" content="website" />
-  <meta property="og:title" content="ClearerMed — Understand Your Blood Work Before You Spend" />
-  <meta property="og:description" content="Free browser-local blood biomarker guide, 2026 MY/SG screening price comparison, and official NPRA/MDA/HSA/BPOM registry lookup. Zero health data uploaded." />
+  <meta property="og:title" content="ClearerMed — Care for the People You Love, Without the Guesswork" />
+  <meta property="og:description" content="Decode blood work in plain language, compare honest RM94 to S$410 screening options, and verify NPRA/HSA supplement codes — completely private in your browser." />
   <meta property="og:image" content="https://clearermed.com/assets/og-card.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:image" content="https://clearermed.com/assets/og-card.jpg" />
   <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,600;1,6..72,500&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Noto+Serif+SC:wght@400;500;600&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="./assets/clearermed.css" />
   <script type="application/ld+json">
   {
@@ -31,9 +35,9 @@
       {
         "@type": "FAQPage",
         "mainEntity": [
-          {"@type": "Question", "name": "Do I need to fast for a health screening in Malaysia or Singapore?", "acceptedAnswer": {"@type": "Answer", "text": "Not always. Non-fasting panels using HbA1c and non-fasting lipids are widely accepted (such as Minmed Singapore 45-min non-fasting checkups), though 8-10 hours of fasting is still required for abdominal ultrasound or fasting glucose."}},
+          {"@type": "Question", "name": "Do I need to fast for a health screening in Malaysia or Singapore?", "acceptedAnswer": {"@type": "Answer", "text": "Not always. Non-fasting panels using HbA1c and non-fasting lipids are widely accepted (such as Minmed Singapore 45-min non-fasting checkups), though 8-10 hours of fasting is still required for abdominal ultrasound or fasting blood glucose."}},
           {"@type": "Question", "name": "How much does a basic blood health screening cost in Malaysia vs Singapore in 2026?", "acceptedAnswer": {"@type": "Answer", "text": "Malaysia basic lab promos start at RM94-RM110 (Pathlab) and RM100-RM400 (BP Healthcare). Singapore clinic panels start around S$110 (Minmed) and S$138 (Raffles), while eligible Singaporeans qualify for S$5 Screen for Life."}},
-          {"@type": "Question", "name": "How do I verify if a supplement or home medical device is legitimately registered?", "acceptedAnswer": {"@type": "Answer", "text": "Verify Malaysia supplements on NPRA QUEST3+ (MAL number), Malaysia medical devices on MDA MDAR, Singapore medical devices on HSA SMDR, and Indonesia products on BPOM Cek Produk."}}
+          {"@type": "Question", "name": "How do I verify if a supplement or medical device is legitimately registered?", "acceptedAnswer": {"@type": "Answer", "text": "Verify Malaysia supplements on NPRA QUEST3+ (MAL number), Malaysia medical devices on MDA MDAR, Singapore medical devices on HSA SMDR, and Indonesia products on BPOM Cek Produk."}}
         ]
       }
     ]
@@ -41,213 +45,191 @@
   </script>
 </head>
 <body>
-  <header class="cm-header">
-    <div class="cm-header-inner">
-      <a class="cm-brand" href="./">
-        <span class="cm-mark" aria-hidden="true">
-          <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M6.5 2h3v4.5H14v3H9.5V14h-3V9.5H2v-3h4.5V2z" fill="currentColor"/></svg>
-        </span>
-        <span>ClearerMed</span>
-        <span class="cm-tag-free">FREE · ZERO PII</span>
-      </a>
-      <nav class="cm-nav" aria-label="Primary">
-        <a href="#workbench" data-jump="pBio" class="active">Blood Decoder</a>
+  <div id="clinicBanner" class="clinic-banner"></div>
+
+  <!-- E10 FULL-BLEED EDITORIAL HERO -->
+  <section class="hero-e10">
+    <img class="hero-bg" src="./assets/hero-e10.jpg" alt="Mother and adult son sharing warm morning tea by timber louvered doors in a sunlit Malaysia/Singapore home" />
+    <div class="hero-scrim"></div>
+
+    <header class="hero-nav">
+      <a class="brand-lockup" href="./"><span class="seal">明</span><span>ClearerMed</span></a>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="#workbench" data-jump="pBio">Blood Decoder</a>
         <a href="#workbench" data-jump="pPrice">2026 Screening Prices</a>
         <a href="#workbench" data-jump="pReg">NPRA / HSA Verify</a>
         <a href="#workbench" data-jump="pClinic">For Clinics (Free)</a>
       </nav>
-      <button id="cmThemeToggle" class="cm-theme-btn" type="button" aria-label="Toggle color theme">Warm Light</button>
-    </div>
-  </header>
-
-  <div class="cm-wrap">
-    <main>
-      <div id="clinicBanner" class="clinic-banner"></div>
-
-      <!-- ManyKiln-Inspired Calm Warm Split Hero -->
-      <section class="cm-hero">
-        <div>
-          <div class="cm-kicker">CLEARERMED.COM · INDEPENDENT MY &amp; SG PRE-HEALTH GUIDE · 100% BROWSER-LOCAL</div>
-          <h1>Understand your blood work before you spend.</h1>
-          <p class="cm-lead">Decode HbA1c, cholesterol, and uric-acid numbers in calm plain language, compare real 2026 Malaysia &amp; Singapore screening prices side-by-side, and verify official NPRA, MDA, HSA, and BPOM codes before buying anything — with zero account and zero health data uploaded.</p>
-          <div class="cm-hero-actions">
-            <button class="btn-primary" type="button" data-jump="pBio">Try Free Blood Decoder</button>
-            <button class="btn-ghost" type="button" data-jump="pPrice">Compare MY &amp; SG Prices</button>
-            <button class="btn-ghost" type="button" data-jump="pReg">Verify Supplement Code</button>
-          </div>
-        </div>
-
-        <aside class="cm-rail" aria-label="4-step pre-health workbench">
-          <div class="cm-rail-head">
-            <span>PRE-HEALTH WORKBENCH</span>
-            <span class="cm-rail-stage" id="cmStageLbl">STEP 01 / 04</span>
-          </div>
-          <div class="cm-step-list" role="tablist">
-            <button class="cm-step active" data-htab="pBio" data-stage="STEP 01 / 04" type="button" role="tab">
-              <span class="num">01</span><span><strong>Decode Blood Ranges</strong> — MOH MY, HealthHub &amp; WHO thresholds</span>
-            </button>
-            <button class="cm-step" data-htab="pPrice" data-stage="STEP 02 / 04" type="button" role="tab">
-              <span class="num">02</span><span><strong>2026 Screening &amp; CGM Audit</strong> — Pathlab, BP, Minmed &amp; Raffles</span>
-            </button>
-            <button class="cm-step" data-htab="pReg" data-stage="STEP 03 / 04" type="button" role="tab">
-              <span class="num">03</span><span><strong>Registry Code Check</strong> — Official NPRA, MDA, HSA &amp; BPOM lookup</span>
-            </button>
-            <button class="cm-step" data-htab="pClinic" data-stage="STEP 04 / 04" type="button" role="tab">
-              <span class="num">04</span><span><strong>For Doctors &amp; Clinics</strong> — Free co-branded patient pre-check link</span>
-            </button>
-          </div>
-        </aside>
-      </section>
-
-      <!-- Warm Proof Tiles -->
-      <section class="cm-metrics" aria-label="Key transparent benchmarks">
-        <div class="cm-metric">
-          <div class="val">RM94</div>
-          <div class="lbl">MY basic 50-test lab promo floor (Pathlab)</div>
-        </div>
-        <div class="cm-metric">
-          <div class="val calm">S$5</div>
-          <div class="lbl">SG Screen for Life for eligible citizens</div>
-        </div>
-        <div class="cm-metric">
-          <div class="val calm">0 Bytes</div>
-          <div class="lbl">Personal health data sent to servers (PDPA safe)</div>
-        </div>
-        <div class="cm-metric">
-          <div class="val">4 Portals</div>
-          <div class="lbl">Direct NPRA · MDA · HSA · BPOM verification</div>
-        </div>
-      </section>
-
-      <div id="workbench">
-        <!-- PANEL 1: BIOMARKER DECODER -->
-        <section id="pBio" class="cm-panel active">
-          <div class="cm-grid-2">
-            <div class="cm-card">
-              <h2>1. Enter Your Numbers (or Paste Lab Text)</h2>
-              <p class="cm-sub">Everything runs locally inside your browser tab — close the tab and nothing is stored.</p>
-              <label class="cm-field" style="margin-bottom:14px;">Quick-Paste Lab Text (auto-extracts values locally)
-                <textarea id="labPaste" rows="3" placeholder="Example: HbA1c 6.1%, Fasting Glucose 5.9 mmol/L, LDL 3.4 mmol/L, HDL 1.2, Triglycerides 1.9, Uric Acid 440"></textarea>
-              </label>
-              <div class="cm-form-grid">
-                <label class="cm-field">HbA1c (%)<input id="bHba1c" type="number" step="0.1" value="6.1" /></label>
-                <label class="cm-field">Fasting Glucose (mmol/L)<input id="bGlu" type="number" step="0.1" value="5.9" /></label>
-                <label class="cm-field">LDL Cholesterol (mmol/L)<input id="bLdl" type="number" step="0.1" value="3.4" /></label>
-                <label class="cm-field">HDL Cholesterol (mmol/L)<input id="bHdl" type="number" step="0.1" value="1.2" /></label>
-                <label class="cm-field">Triglycerides (mmol/L)<input id="bTg" type="number" step="0.1" value="1.9" /></label>
-                <label class="cm-field">Uric Acid (µmol/L)<input id="bUric" type="number" step="10" value="440" /></label>
-              </div>
-              <div style="margin-top:16px;display:flex;gap:10px;flex-wrap:wrap;">
-                <button id="btnDecode" class="btn-primary" type="button">Decode Numbers</button>
-                <button id="btnShareBio" class="btn-ghost" type="button">Save Privacy-Safe Summary PNG</button>
-              </div>
-            </div>
-
-            <div class="cm-card">
-              <h2>2. Calm Plain-Language Pre-Check Summary</h2>
-              <p class="cm-sub">Compared against general MOH Malaysia CPG, Singapore HealthHub &amp; WHO reference ranges.</p>
-              <div id="bioOut"></div>
-              <div id="bioQuestions" style="margin-top:14px;font-size:0.88rem;color:var(--ink-body);"></div>
-              <div class="honest-note">
-                <strong>Honest Cost Check:</strong> Eligible Singaporeans can screen diabetes &amp; lipids for <strong>S$5 or less under MOH Screen for Life</strong> before paying S$200+ private packages. In Malaysia, basic lab promos start at <strong>RM94–RM110</strong> — always check whether HbA1c &amp; thyroid are included before booking.
-              </div>
-            </div>
-          </div>
-        </section>
-
-        <!-- PANEL 2: MY VS SG SCREENING & CGM COMPARATOR -->
-        <section id="pPrice" class="cm-panel">
-          <div class="cm-card">
-            <h2>2026 Malaysia vs Singapore Health Screening &amp; CGM Price Audit</h2>
-            <p class="cm-sub">A neutral, side-by-side look at what routine blood panels and 10–14 day continuous glucose sensors actually cost.</p>
-            <div class="cm-table-wrap">
-              <table class="cm-table">
-                <thead><tr><th>Provider / Category</th><th>Country</th><th>2026 Price Range</th><th>Fasting?</th><th>Best For / Honest Trade-Off</th></tr></thead>
-                <tbody>
-                  <tr><td><strong>Pathlab Promo General Panel</strong></td><td>Malaysia</td><td><strong>RM94 – RM110</strong></td><td>8h fasting</td><td>Lowest-cost 50–60 test baseline; add HbA1c if not bundled.</td></tr>
-                  <tr><td><strong>BP Healthcare Head2Toe</strong></td><td>Malaysia</td><td><strong>RM100 – RM400</strong> (Exec RM600–2,500)</td><td>Varies</td><td>70+ branches nationwide; check before adding tumor markers.</td></tr>
-                  <tr><td><strong>Minmed Clinic Screening</strong></td><td>Singapore</td><td><strong>S$110 – S$410</strong></td><td><strong>Non-fasting option</strong></td><td>45-min drop-in, same-day digital report &amp; complimentary teleconsult review.</td></tr>
-                  <tr><td><strong>Raffles Health Screeners</strong></td><td>Singapore</td><td><strong>S$138 – S$778</strong> (Exec S$1,300–4,000+)</td><td>Usually fasting</td><td>Hospital-grade specialist follow-up &amp; imaging under one roof.</td></tr>
-                  <tr><td><strong>MOH Screen for Life</strong></td><td>Singapore</td><td><strong>S$0 – S$5</strong> (Citizens)</td><td>Varies</td><td>Always check national subsidy eligibility first before paying private rates.</td></tr>
-                  <tr><td><strong>Abbott FreeStyle Libre 2 / Plus</strong></td><td>MY / SG</td><td><strong>RM250–350 / S$95–103</strong> (14d)</td><td>No</td><td>~S$200/mo continuous glucose tracking; purchase from authorized stores only.</td></tr>
-                  <tr><td><strong>Dexcom G7 (CGM)</strong></td><td>SG</td><td><strong>S$95 – S$96</strong> (10d sensor)</td><td>No</td><td>~S$285/mo; real-time alerts with zero fingerstick scanning.</td></tr>
-                </tbody>
-              </table>
-            </div>
-            <div style="margin-top:16px;display:flex;gap:10px;flex-wrap:wrap;">
-              <a class="btn-primary" data-track="cta_health_affiliate" href="https://minmed.sg/health-screening/" target="_blank" rel="noopener">Explore Minmed SG Non-Fasting →</a>
-              <a class="btn-ghost" data-track="cta_health_affiliate" href="https://my.iherb.com/" target="_blank" rel="noopener">Compare Authentic Supplements on iHerb →</a>
-            </div>
-          </div>
-        </section>
-
-        <!-- PANEL 3: REGISTRY VERIFIER -->
-        <section id="pReg" class="cm-panel">
-          <div class="cm-grid-2">
-            <div class="cm-card">
-              <h2>1. Verify Supplement or Medical Device Code</h2>
-              <p class="cm-sub">Never trust a seller screenshot — check the registration prefix and confirm directly on the government registry.</p>
-              <label class="cm-field" style="margin-bottom:12px;">Enter Code from Bottle or Box (e.g. MAL20041234NC, MDA GB123456, BPOM SI123456789)
-                <input id="regCode" type="text" value="MAL20041234NC" />
-              </label>
-              <button id="btnCheckReg" class="btn-primary" type="button">Check Format &amp; Lookup Portal</button>
-              <div id="regOut" style="margin-top:14px;font-size:0.9rem;line-height:1.6;"></div>
-            </div>
-            <div class="cm-card">
-              <h2>2. Official Government Verification Portals</h2>
-              <p class="cm-sub">Bookmark these four authoritative databases before buying supplements or home diagnostic monitors online.</p>
-              <ul style="line-height:2;font-size:0.9rem;padding-left:18px;margin:0;">
-                <li><a href="https://www.npra.gov.my/index.php/en/consumers/information/products-search.html" target="_blank" rel="noopener" style="color:var(--accent);font-weight:600;">Malaysia NPRA QUEST3+</a> — Verify MAL Supplement &amp; OTC Numbers</li>
-                <li><a href="https://mdar.mda.gov.my/" target="_blank" rel="noopener" style="color:var(--accent);font-weight:600;">Malaysia MDA MDAR</a> — Verify BP Cuffs, Glucometers &amp; CGMs</li>
-                <li><a href="https://eservice.hsa.gov.sg/medics/md/mdEnquiry.do" target="_blank" rel="noopener" style="color:var(--accent);font-weight:600;">Singapore HSA SMDR</a> — Verify Singapore Medical Devices</li>
-                <li><a href="https://cekbpom.pom.go.id/" target="_blank" rel="noopener" style="color:var(--accent);font-weight:600;">Indonesia BPOM Cek Produk</a> — Verify Supplements &amp; Jamu</li>
-              </ul>
-            </div>
-          </div>
-        </section>
-
-        <!-- PANEL 4: FREE CLINIC WHITE-LABEL TROJAN HORSE -->
-        <section id="pClinic" class="cm-panel">
-          <div class="cm-card">
-            <h2>For Doctors, Pharmacists &amp; Clinics — Free Co-Branded Patient Link</h2>
-            <p class="cm-sub">Share a calm, PDPA-safe pre-screening &amp; lab-range explainer stamped with your clinic name and official registration number. Saves 10 minutes per consult at $0.</p>
-            <div class="cm-form-grid">
-              <label class="cm-field">Clinic / Pharmacy / Practitioner Name<input id="clName" type="text" value="Klinik Sihat Sentral" /></label>
-              <label class="cm-field">Official Registration # (MMC / SMC / APC)<input id="clReg" type="text" value="MMC-68421" /></label>
-            </div>
-            <div style="margin-top:14px;display:flex;gap:10px;flex-wrap:wrap;align-items:center;">
-              <input id="clUrl" readonly style="flex:1 1 280px;padding:10px 12px;border-radius:9px;border:1px solid var(--border-hairline);background:var(--bg-ground);color:var(--ink-primary);font-family:var(--font-mono);font-size:12px;" />
-              <button id="btnCopyClinic" class="btn-primary" type="button">Copy Co-Branded Link</button>
-            </div>
-          </div>
-        </section>
+      <div class="nav-right">
+        <button id="cmThemeToggle" class="theme-pill" type="button">Warm Light</button>
       </div>
+    </header>
 
-      <!-- Warm Non-Pushy Editorial Upgrade Banner -->
-      <section class="cm-offer">
-        <div>
-          <h3>Want the Complete 2026 MY/SG Screening Matrix &amp; Clinic Partner Kit?</h3>
-          <p>Includes our editable 15-lab price comparator spreadsheet, ISO-13485 home-device buying checklist, and bilingual patient pre-check templates ($9 one-time — or email <a href="mailto:clinics@clearermed.com" style="color:var(--accent);font-weight:600;">clinics@clearermed.com</a> for free clinic onboarding).</p>
-        </div>
-        <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center;">
-          <a class="btn-warm" href="https://buy.polar.sh/polar_cl_r5dRSSvBy96gA8aMPDTqVVzGlXgUaYdjHjcA10WNjn3" target="_blank" rel="noopener">Get $9 Reference Pack →</a>
-          <a class="btn-ghost" href="mailto:hello@clearermed.com?subject=ClearerMed%20Inquiry">Email ClearerMed</a>
-        </div>
-      </section>
+    <div class="hero-content">
+      <div class="hero-inner">
+        <div class="hero-kicker">FOR YOU &amp; YOUR PARENTS · MALAYSIA &amp; SINGAPORE</div>
+        <h1>Care for the people you love, without the guesswork.</h1>
+        <p class="hero-sub">Decode mum and dad's blood reports in plain language, compare honest RM94 to S$410 screening options, and verify every supplement bottle against official NPRA &amp; HSA registries.</p>
 
-      <footer class="cm-footer">
-        <div><strong>ClearerMed</strong> · Educational pre-check reference citing MOH Malaysia CPG, Singapore HealthHub &amp; WHO. Not a medical diagnosis; always review results with a licensed physician.</div>
-        <div>Zero personal health data uploaded · <a href="mailto:hello@clearermed.com">hello@clearermed.com</a></div>
-      </footer>
-    </main>
-  </div>
+        <form id="heroQuickForm" class="hero-quick">
+          <input id="heroQuickInput" type="text" placeholder="Paste HbA1c 6.1%, LDL 3.4, or MAL code..." aria-label="Paste blood marker or registration code" />
+          <button type="submit">Check Free →</button>
+        </form>
+
+        <div class="hero-note">
+          <span>100% browser-local (0 bytes uploaded)</span>
+          <span>·</span>
+          <span>MOH MY, HealthHub SG &amp; WHO ranges</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- EDITORIAL TRANSPARENCY LEDGER -->
+  <section class="ledger-band" aria-label="Transparent regional benchmarks">
+    <div class="ledger-inner">
+      <div class="ledger-item"><div class="ledger-val">RM94</div><div class="ledger-lbl">MY basic 50-test lab promo floor (Pathlab)</div></div>
+      <div class="ledger-item"><div class="ledger-val jade">S$5</div><div class="ledger-lbl">SG Screen for Life for eligible citizens</div></div>
+      <div class="ledger-item"><div class="ledger-val jade">0 Bytes</div><div class="ledger-lbl">Personal health data sent to servers (PDPA safe)</div></div>
+      <div class="ledger-item"><div class="ledger-val">4 Portals</div><div class="ledger-lbl">Direct NPRA · MDA · HSA · BPOM registry links</div></div>
+    </div>
+  </section>
+
+  <!-- INTERACTIVE PRE-HEALTH WORKBENCH -->
+  <main id="workbench" class="wb-wrap">
+    <div class="wb-tabs" role="tablist">
+      <button class="wb-tab active" data-htab="pBio" type="button" role="tab">01 · Blood Report Decoder</button>
+      <button class="wb-tab" data-htab="pPrice" type="button" role="tab">02 · 2026 MY &amp; SG Screening Prices</button>
+      <button class="wb-tab" data-htab="pReg" type="button" role="tab">03 · Verify NPRA / MDA / HSA Code</button>
+      <button class="wb-tab" data-htab="pClinic" type="button" role="tab">04 · Free Link for Clinics</button>
+    </div>
+
+    <!-- PANEL 1: BLOOD DECODER -->
+    <section id="pBio" class="wb-panel active">
+      <div class="wb-grid">
+        <div class="wb-card">
+          <h2>Enter Numbers or Paste a Lab Line</h2>
+          <p class="wb-sub">Runs strictly inside your browser tab. Close the tab and nothing is saved.</p>
+          <label class="f-lbl" style="margin-bottom:14px;">Quick-Paste Lab Text (auto-extracts numbers locally)
+            <textarea id="labPaste" rows="3" placeholder="Example: HbA1c 6.1%, Fasting Glucose 5.9 mmol/L, LDL 3.4 mmol/L, HDL 1.2, Triglycerides 1.9, Uric Acid 440"></textarea>
+          </label>
+          <div class="f-grid">
+            <label class="f-lbl">HbA1c (%)<input id="bHba1c" type="number" step="0.1" value="6.1" /></label>
+            <label class="f-lbl">Fasting Glucose (mmol/L)<input id="bGlu" type="number" step="0.1" value="5.9" /></label>
+            <label class="f-lbl">LDL Cholesterol (mmol/L)<input id="bLdl" type="number" step="0.1" value="3.4" /></label>
+            <label class="f-lbl">HDL Cholesterol (mmol/L)<input id="bHdl" type="number" step="0.1" value="1.2" /></label>
+            <label class="f-lbl">Triglycerides (mmol/L)<input id="bTg" type="number" step="0.1" value="1.9" /></label>
+            <label class="f-lbl">Uric Acid (µmol/L)<input id="bUric" type="number" step="10" value="440" /></label>
+          </div>
+          <div style="margin-top:18px;display:flex;gap:10px;flex-wrap:wrap;">
+            <button id="btnDecode" class="btn-terra" type="button">Decode Numbers</button>
+            <button id="btnShareBio" class="btn-outline" type="button">Save Privacy-Safe Summary PNG</button>
+          </div>
+        </div>
+
+        <div class="wb-card">
+          <h2>Plain-Language Pre-Check Summary</h2>
+          <p class="wb-sub">Anchored to MOH Malaysia CPG, Singapore HealthHub &amp; WHO adult reference ranges.</p>
+          <div id="bioOut"></div>
+          <div id="bioQuestions" style="margin-top:16px;font-size:14px;"></div>
+          <div class="honest-note">
+            <strong>Honest Cost Note:</strong> Eligible Singaporeans can screen diabetes &amp; lipids for <strong>S$5 or less under MOH Screen for Life</strong> before paying S$200+ private packages. In Malaysia, basic 50-test lab promos start at <strong>RM94–RM110</strong> — confirm whether HbA1c &amp; thyroid are included before booking.
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PANEL 2: MY VS SG SCREENING & CGM COMPARATOR -->
+    <section id="pPrice" class="wb-panel">
+      <div class="wb-card">
+        <h2>2026 Malaysia vs Singapore Health Screening &amp; CGM Price Audit</h2>
+        <p class="wb-sub">Neutral side-by-side comparison so your family never overpays for identical lab panels or sensors.</p>
+        <div class="tbl-wrap">
+          <table class="cm-tbl">
+            <thead><tr><th>Provider / Category</th><th>Country</th><th>2026 Price Range</th><th>Fasting?</th><th>Best For / Honest Trade-Off</th></tr></thead>
+            <tbody>
+              <tr><td><strong>Pathlab Promo General Panel</strong></td><td>Malaysia</td><td><strong>RM94 – RM110</strong></td><td>8h fasting</td><td>Lowest-cost 50–60 test baseline; add HbA1c if not bundled.</td></tr>
+              <tr><td><strong>BP Healthcare Head2Toe</strong></td><td>Malaysia</td><td><strong>RM100 – RM400</strong> (Exec RM600–2,500)</td><td>Varies</td><td>70+ branches nationwide; check before adding tumor markers.</td></tr>
+              <tr><td><strong>Minmed Clinic Screening</strong></td><td>Singapore</td><td><strong>S$110 – S$410</strong></td><td><strong>Non-fasting option</strong></td><td>45-min drop-in, same-day digital report &amp; free teleconsult review.</td></tr>
+              <tr><td><strong>Raffles Health Screeners</strong></td><td>Singapore</td><td><strong>S$138 – S$778</strong> (Exec S$1,300–4,000+)</td><td>Usually fasting</td><td>Hospital-grade specialist follow-up &amp; imaging under one roof.</td></tr>
+              <tr><td><strong>MOH Screen for Life</strong></td><td>Singapore</td><td><strong>S$0 – S$5</strong> (Citizens)</td><td>Varies</td><td>Always check national subsidy eligibility first before private screening.</td></tr>
+              <tr><td><strong>Abbott FreeStyle Libre 2 / Plus</strong></td><td>MY / SG</td><td><strong>RM250–350 / S$95–103</strong> (14d)</td><td>No</td><td>~S$200/mo continuous glucose tracking; buy from official stores only.</td></tr>
+              <tr><td><strong>Dexcom G7 (CGM)</strong></td><td>SG</td><td><strong>S$95 – S$96</strong> (10d sensor)</td><td>No</td><td>~S$285/mo; real-time alerts with zero scanning.</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div style="margin-top:18px;display:flex;gap:10px;flex-wrap:wrap;">
+          <a class="btn-terra" data-track="cta_health_affiliate" href="https://minmed.sg/health-screening/" target="_blank" rel="noopener">Explore Minmed SG Non-Fasting →</a>
+          <a class="btn-outline" data-track="cta_health_affiliate" href="https://my.iherb.com/" target="_blank" rel="noopener">Compare Authentic Supplements on iHerb →</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- PANEL 3: REGISTRY VERIFIER -->
+    <section id="pReg" class="wb-panel">
+      <div class="wb-grid">
+        <div class="wb-card">
+          <h2>Verify Supplement or Home Device Code</h2>
+          <p class="wb-sub">Never rely on seller screenshots — verify the registration number directly against official government registries.</p>
+          <label class="f-lbl" style="margin-bottom:14px;">Enter Code from Bottle or Box (e.g. MAL20041234NC, MDA GB123456, BPOM SI123456789)
+            <input id="regCode" type="text" value="MAL20041234NC" />
+          </label>
+          <button id="btnCheckReg" class="btn-terra" type="button">Check Code &amp; Get Lookup Link</button>
+          <div id="regOut" style="margin-top:16px;font-size:14px;line-height:1.6;"></div>
+        </div>
+        <div class="wb-card">
+          <h2>Official Government Verification Portals</h2>
+          <p class="wb-sub">Confirm active product approval in 10 seconds before buying supplements or blood monitors online.</p>
+          <ul style="line-height:2.05;font-size:14px;padding-left:18px;margin:0;">
+            <li><a href="https://www.npra.gov.my/index.php/en/consumers/information/products-search.html" target="_blank" rel="noopener" style="color:var(--jade);font-weight:600;">Malaysia NPRA QUEST3+</a> — Verify MAL Supplement &amp; OTC Numbers</li>
+            <li><a href="https://mdar.mda.gov.my/" target="_blank" rel="noopener" style="color:var(--jade);font-weight:600;">Malaysia MDA MDAR</a> — Verify BP Cuffs, Glucometers &amp; CGMs</li>
+            <li><a href="https://eservice.hsa.gov.sg/medics/md/mdEnquiry.do" target="_blank" rel="noopener" style="color:var(--jade);font-weight:600;">Singapore HSA SMDR</a> — Verify Singapore Medical Devices</li>
+            <li><a href="https://cekbpom.pom.go.id/" target="_blank" rel="noopener" style="color:var(--jade);font-weight:600;">Indonesia BPOM Cek Produk</a> — Verify Supplements &amp; Jamu</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- PANEL 4: FREE CLINIC CO-BRANDED LINK -->
+    <section id="pClinic" class="wb-panel">
+      <div class="wb-card">
+        <h2>For Doctors, Pharmacists &amp; Clinics — Free Co-Branded Patient Link</h2>
+        <p class="wb-sub">Hand your patients a calm, PDPA-safe blood-range &amp; pre-screening guide stamped with your clinic name and registration number. Saves 10 minutes per consult at $0.</p>
+        <div class="f-grid">
+          <label class="f-lbl">Clinic / Pharmacy / Practitioner Name<input id="clName" type="text" value="Klinik Sihat Sentral" /></label>
+          <label class="f-lbl">Official Registration # (MMC / SMC / APC)<input id="clReg" type="text" value="MMC-68421" /></label>
+        </div>
+        <div style="margin-top:16px;display:flex;gap:10px;flex-wrap:wrap;align-items:center;">
+          <input id="clUrl" readonly style="flex:1 1 280px;padding:10px 12px;border-radius:9px;border:1px solid var(--border-hairline);background:var(--bg-ground);color:var(--ink-primary);font-family:var(--font-mono);font-size:12px;" />
+          <button id="btnCopyClinic" class="btn-terra" type="button">Copy Co-Branded Link</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- GENTLE EDITORIAL UPGRADE STRIP -->
+    <section class="offer-strip">
+      <div>
+        <h3>Want the Full 15-Lab MY/SG 2026 Screening Spreadsheet &amp; Clinic Kit?</h3>
+        <p>Includes editable Malaysia &amp; Singapore lab comparison matrices, ISO-13485 home-device buying checklist, and bilingual family checkup guides ($9 one-time — or email <a href="mailto:clinics@clearermed.com" style="color:var(--terra);font-weight:600;">clinics@clearermed.com</a> for free clinic onboarding).</p>
+      </div>
+      <div style="display:flex;gap:10px;flex-wrap:wrap;">
+        <a class="btn-terra" href="https://buy.polar.sh/polar_cl_r5dRSSvBy96gA8aMPDTqVVzGlXgUaYdjHjcA10WNjn3" target="_blank" rel="noopener">Get $9 Reference Pack →</a>
+        <a class="btn-outline" href="mailto:hello@clearermed.com?subject=ClearerMed%20Inquiry">Email ClearerMed</a>
+      </div>
+    </section>
+
+    <footer class="cm-foot">
+      <div><strong>ClearerMed · 明醫</strong> · Educational pre-check reference citing MOH Malaysia CPG, Singapore HealthHub &amp; WHO. Not a medical diagnosis; always consult a licensed physician.</div>
+      <div>Zero health data uploaded · <a href="mailto:hello@clearermed.com">hello@clearermed.com</a></div>
+    </footer>
+  </main>
+
   <canvas id="bioCanvas" width="1200" height="630" style="display:none;"></canvas>
 
   <script>
     (function () {
       const $ = id => document.getElementById(id);
 
-      // Warm Light / Espresso Dark theme switcher (ManyKiln standard)
       function setTheme(t) {
         document.documentElement.setAttribute("data-theme", t);
         try { localStorage.setItem("cm_theme", t); } catch (e) {}
@@ -255,40 +237,49 @@
       }
       try { setTheme(localStorage.getItem("cm_theme") || "light"); } catch (e) {}
       $("cmThemeToggle").addEventListener("click", () => {
-        const cur = document.documentElement.getAttribute("data-theme") || "light";
-        setTheme(cur === "dark" ? "light" : "dark");
+        setTheme((document.documentElement.getAttribute("data-theme") || "light") === "dark" ? "light" : "dark");
       });
 
-      // Co-branded Clinic Link Banner
       const qp = new URLSearchParams(window.location.search);
       if (qp.get("clinic")) {
         const b = $("clinicBanner");
         b.style.display = "block";
-        b.textContent = `Patient Pre-Check Guide shared by ${qp.get("clinic")}${qp.get("reg") ? " (" + qp.get("reg") + ")" : ""} · 100% browser-local (zero personal data stored)`;
+        b.textContent = `Patient Pre-Check Guide shared by ${qp.get("clinic")}${qp.get("reg") ? " (" + qp.get("reg") + ")" : ""} · 100% browser-local (zero data stored)`;
       }
 
       function switchPanel(panelId) {
-        document.querySelectorAll(".cm-step").forEach(btn => {
-          const on = btn.dataset.htab === panelId;
-          btn.classList.toggle("active", on);
-          if (on && btn.dataset.stage) $("cmStageLbl").textContent = btn.dataset.stage;
-        });
-        document.querySelectorAll(".cm-nav a").forEach(a => a.classList.toggle("active", a.dataset.jump === panelId));
-        document.querySelectorAll(".cm-panel").forEach(p => p.classList.toggle("active", p.id === panelId));
+        document.querySelectorAll(".wb-tab").forEach(btn => btn.classList.toggle("active", btn.dataset.htab === panelId));
+        document.querySelectorAll(".wb-panel").forEach(p => p.classList.toggle("active", p.id === panelId));
       }
-
-      document.querySelectorAll(".cm-step").forEach(btn => {
+      document.querySelectorAll(".wb-tab").forEach(btn => {
         btn.addEventListener("click", () => {
           switchPanel(btn.dataset.htab);
-          if (window.MutafyTrack) window.MutafyTrack("tab", "health_" + btn.dataset.htab, btn.textContent.trim().slice(0, 50));
+          if (window.MutafyTrack) window.MutafyTrack("tab", "health_" + btn.dataset.htab, btn.textContent.trim());
         });
       });
       document.querySelectorAll("[data-jump]").forEach(el => {
-        el.addEventListener("click", (e) => {
+        el.addEventListener("click", e => {
           e.preventDefault();
           switchPanel(el.dataset.jump);
           $("workbench").scrollIntoView({ behavior: "smooth", block: "start" });
         });
+      });
+
+      // Effortless hero quick-entry: detects MAL/MDA/BPOM code OR blood test text!
+      $("heroQuickForm").addEventListener("submit", e => {
+        e.preventDefault();
+        const q = ($("heroQuickInput").value || "").trim();
+        if (/^(MAL|MDA|GA|GB|GC|GD|IVD|SI|SD|TR|TI|ML|MD)/i.test(q)) {
+          $("regCode").value = q;
+          switchPanel("pReg");
+          checkReg();
+        } else {
+          if (q) { $("labPaste").value = q; parsePaste(); }
+          switchPanel("pBio");
+          decode();
+        }
+        $("workbench").scrollIntoView({ behavior: "smooth", block: "start" });
+        if (window.MutafyTrack) window.MutafyTrack("calc", "hero_quick_check", q.slice(0, 40) || "default");
       });
 
       function parsePaste() {
@@ -323,24 +314,24 @@
         ).join("");
 
         const qs = [];
-        if (hba1c >= 5.7 || glu >= 5.6) qs.push("Ask your GP whether a 14-day CGM trial or 3-month repeat HbA1c is worthwhile.");
+        if (hba1c >= 5.7 || glu >= 5.6) qs.push("Ask your GP whether a 14-day CGM trial or 3-month repeat HbA1c makes sense.");
         if (ldl >= 3.4 || tg >= 1.7) qs.push("Ask for your 10-year cardiovascular risk score and whether ApoB or Lp(a) adds clarity.");
-        if (uric > 420) qs.push("Ask whether hydration/diet shifts suffice or if repeat serum urate monitoring makes sense.");
+        if (uric > 420) qs.push("Ask whether hydration/diet shifts suffice or if repeat serum urate monitoring is needed.");
         if (!qs.length) qs.push("All entered markers sit inside standard reference ranges — ask your doctor about routine annual screening intervals.");
-        $("bioQuestions").innerHTML = "<strong>Thoughtful Questions to Bring to Your Doctor:</strong><ul style='margin:6px 0 0;padding-left:18px;'>" + qs.map(x => `<li>${x}</li>`).join("") + "</ul>";
+        $("bioQuestions").innerHTML = "<strong>Questions to Bring to Your Doctor:</strong><ul style='margin:6px 0 0;padding-left:18px;'>" + qs.map(x => `<li>${x}</li>`).join("") + "</ul>";
       }
 
       function checkReg() {
         const c = ($("regCode").value || "").trim().toUpperCase();
         let html = "";
         if (/^MAL\d{8}[A-Z]{1,3}$/.test(c)) {
-          html = `<strong style="color:var(--sem-verified)">Valid Malaysia NPRA MAL Format (${c})</strong> — Confirm live status directly on <a href="https://www.npra.gov.my/index.php/en/consumers/information/products-search.html" target="_blank" rel="noopener" style="color:var(--accent);font-weight:600;">NPRA QUEST3+</a>. Suffixes: <code>N</code> Supplement · <code>T</code> Traditional · <code>X</code> OTC · <code>A</code> Controlled.`;
+          html = `<strong style="color:var(--jade)">Valid Malaysia NPRA MAL Format (${c})</strong> — Confirm live status directly on <a href="https://www.npra.gov.my/index.php/en/consumers/information/products-search.html" target="_blank" rel="noopener" style="color:var(--terra);font-weight:600;">NPRA QUEST3+</a>. Suffixes: <code>N</code> Supplement · <code>T</code> Traditional · <code>X</code> OTC · <code>A</code> Controlled.`;
         } else if (/^(GA|GB|GC|GD|IVD|MDA)/i.test(c)) {
-          html = `<strong style="color:var(--sem-verified)">Matches Malaysia MDA Medical Device Prefix (${c})</strong> — Confirm Establishment &amp; Device Certificate on <a href="https://mdar.mda.gov.my/" target="_blank" rel="noopener" style="color:var(--accent);font-weight:600;">MDA MDAR</a>.`;
+          html = `<strong style="color:var(--jade)">Matches Malaysia MDA Medical Device Prefix (${c})</strong> — Confirm certificate on <a href="https://mdar.mda.gov.my/" target="_blank" rel="noopener" style="color:var(--terra);font-weight:600;">MDA MDAR</a>.`;
         } else if (/^(SI|SD|TR|TI|ML|MD)\d{9,11}$/.test(c)) {
-          html = `<strong style="color:var(--sem-verified)">Matches Indonesia BPOM Format (${c})</strong> — Confirm directly on <a href="https://cekbpom.pom.go.id/" target="_blank" rel="noopener" style="color:var(--accent);font-weight:600;">BPOM Cek Produk</a>.`;
+          html = `<strong style="color:var(--jade)">Matches Indonesia BPOM Format (${c})</strong> — Confirm directly on <a href="https://cekbpom.pom.go.id/" target="_blank" rel="noopener" style="color:var(--terra);font-weight:600;">BPOM Cek Produk</a>.`;
         } else {
-          html = `<strong style="color:var(--sem-warn)">Unrecognized Code Format (${c || "empty"})</strong> — Always verify the registration number directly on the official Malaysia NPRA, MDA, Singapore HSA, or Indonesia BPOM portals before purchasing.`;
+          html = `<strong style="color:var(--warn)">Unrecognized Code Format (${c || "empty"})</strong> — Always confirm active registration on Malaysia NPRA, MDA, Singapore HSA, or Indonesia BPOM portals before purchasing.`;
         }
         $("regOut").innerHTML = html;
       }
@@ -370,24 +361,24 @@
 
       $("btnShareBio").addEventListener("click", () => {
         const c = $("bioCanvas"); const ctx = c.getContext("2d");
-        ctx.fillStyle = "#FAF9F6"; ctx.fillRect(0, 0, 1200, 630);
-        ctx.fillStyle = "#245A40"; ctx.fillRect(0, 0, 1200, 10);
-        ctx.fillStyle = "#A63E23"; ctx.font = "bold 20px monospace";
-        ctx.fillText("CLEARERMED.COM · FREE MY & SG PRE-HEALTH GUIDE (ZERO PII)", 56, 78);
-        ctx.fillStyle = "#211D1A"; ctx.font = "600 44px Georgia, serif";
-        ctx.fillText("Understand Your Blood Work Before You Spend", 56, 152);
-        ctx.fillStyle = "#39332D"; ctx.font = "24px sans-serif";
+        ctx.fillStyle = "#F7F3EC"; ctx.fillRect(0, 0, 1200, 630);
+        ctx.fillStyle = "#8C4A2B"; ctx.fillRect(0, 0, 1200, 10);
+        ctx.fillStyle = "#8C4A2B"; ctx.font = "bold 20px monospace";
+        ctx.fillText("CLEARERMED.COM · FREE MY & SG FAMILY PRE-HEALTH GUIDE (ZERO PII)", 56, 78);
+        ctx.fillStyle = "#201A15"; ctx.font = "600 44px Georgia, serif";
+        ctx.fillText("Care for the People You Love, Without the Guesswork", 56, 152);
+        ctx.fillStyle = "#3A3129"; ctx.font = "24px sans-serif";
         [
           "• Malaysia basic lab promos: RM94 – RM110 (Pathlab) · RM100 – RM400 (BP Healthcare)",
           "• Singapore clinic panels: S$110 – S$410 (Minmed non-fasting) · S$5 Screen for Life",
           "• Verify MAL / MDA / HSA / BPOM codes on official portals before purchasing",
           "• 100% browser-local biomarker explainer — zero personal health data uploaded"
         ].forEach((line, i) => ctx.fillText(line, 56, 240 + i * 62));
-        ctx.fillStyle = "#E6F0E8"; ctx.fillRect(56, 510, 1088, 66);
+        ctx.fillStyle = "#E5EFE9"; ctx.fillRect(56, 510, 1088, 66);
         ctx.fillStyle = "#245A40"; ctx.font = "bold 24px sans-serif";
         ctx.fillText("Try free at https://clearermed.com/", 84, 552);
         const a = document.createElement("a");
-        a.download = "clearermed-pre-health-guide.png";
+        a.download = "clearermed-family-health-guide.png";
         a.href = c.toDataURL("image/png");
         a.click();
         if (window.MutafyTrack) window.MutafyTrack("click", "share_card_health_png", "ClearerMed Share Card");
