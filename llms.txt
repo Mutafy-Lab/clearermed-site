@@ -26,3 +26,8 @@ curl "https://api.clearermed.com/v1/verify-links"
 
 ## Contact
 - Email: hello@clearermed.com
+
+## Remote Streamable HTTP MCP Connector (Zero API Key — Claude / ChatGPT / Cursor / Codex)
+- Endpoint: `https://api.clearermed.com/mcp`
+- Claude Code: `claude mcp add --transport http clearermed https://api.clearermed.com/mcp`
+- Languages: EN (`https://clearermed.com/`), Bahasa Malaysia (`https://clearermed.com/ms/`), Simplified Chinese (`https://clearermed.com/zh/`), plus 40 direct Q&A pages (`https://clearermed.com/sitemap.xml`).
