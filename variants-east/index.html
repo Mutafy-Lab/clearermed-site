@@ -1,0 +1,390 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>ClearerMed — 10 Contemporary Eastern Hero Directions &amp; References</title>
+  <meta name="robots" content="noindex, nofollow" />
+  <link rel="icon" type="image/svg+xml" href="../favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Noto+Serif+SC:wght@300;400;500;600&family=Shippori+Mincho:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body { height: 100%; background: #141311; color: #f6f3ed; font-family: "Inter", "Noto Serif SC", sans-serif; -webkit-font-smoothing: antialiased; overflow: hidden; }
+    a { color: inherit; text-decoration: none; }
+    button, input { font: inherit; }
+
+    .stage { position: relative; width: 100vw; height: 100svh; overflow: hidden; }
+    .variant { position: absolute; inset: 0; opacity: 0; pointer-events: none; transition: opacity 420ms cubic-bezier(.22,1,.36,1); overflow-y: auto; }
+    .variant.active { opacity: 1; pointer-events: auto; z-index: 2; }
+    .bg-img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: 0; }
+
+    /* Shared Eastern Editorial Primitives */
+    .e-nav { position: relative; z-index: 5; display: flex; align-items: center; justify-content: space-between; padding: 26px clamp(20px, 4.5vw, 60px); font-size: 13px; }
+    .e-brand { display: inline-flex; align-items: center; gap: 10px; font-weight: 600; letter-spacing: 0.04em; font-size: 14px; }
+    .seal { display: inline-flex; align-items: center; justify-content: center; width: 24px; height: 24px; border: 1.4px solid #b53a2a; color: #b53a2a; font-family: "Noto Serif SC", serif; font-size: 12px; font-weight: 600; border-radius: 3px; line-height: 1; }
+    .seal.solid { background: #b53a2a; color: #faf6f0; border: none; }
+    .v-rail { writing-mode: vertical-rl; text-orientation: upright; font-family: "Shippori Mincho", "Noto Serif SC", serif; letter-spacing: 0.28em; font-size: 13px; line-height: 1.8; opacity: 0.72; }
+    .e-links { display: flex; gap: 26px; font-size: 13px; opacity: 0.78; }
+    @media (max-width: 720px) { .e-links, .v-rail-hide-sm { display: none; } }
+
+    /* ===== E01: SONG RU-WARE & XIN ZHONGSHI (To Summer 观夏 Shanghai) ===== */
+    .e01 { background: #e8e3da; color: #22201d; }
+    .e01 .bg-img { object-position: 72% center; }
+    .e01 .scrim { position: absolute; inset: 0; z-index: 1; background: linear-gradient(90deg, rgba(238,234,226,0.82) 0%, rgba(238,234,226,0.28) 48%, transparent 100%); }
+    .e01 .body { position: relative; z-index: 4; height: calc(100svh - 86px); padding: 0 clamp(22px, 5vw, 68px) 98px; display: flex; align-items: center; gap: 36px; }
+    .e01 .copy { max-width: 500px; }
+    .e01 .cjk { font-family: "Noto Serif SC", serif; font-size: 13px; letter-spacing: 0.22em; color: #4f7077; margin-bottom: 16px; }
+    .e01 h1 { font-family: "Cormorant Garamond", "Noto Serif SC", serif; font-size: clamp(2.9rem, 5.8vw, 4.9rem); font-weight: 500; line-height: 1.02; color: #1e2425; }
+    .e01 p { margin-top: 18px; font-size: 15px; line-height: 1.72; color: #47443e; max-width: 40ch; }
+    .e01 .cta { margin-top: 28px; display: inline-flex; align-items: center; gap: 12px; background: #2c474d; color: #f6f4ee; padding: 13px 26px; border-radius: 3px; font-size: 13.5px; letter-spacing: 0.04em; }
+
+    /* ===== E02: SEOUL HANOK ALABASTER (Nonfiction × Sulwhasoo Bukchon) ===== */
+    .e02 { background: #ece7df; color: #231f1b; }
+    .e02 .bg-img { object-position: 72% center; }
+    .e02 .scrim { position: absolute; inset: 0; z-index: 1; background: linear-gradient(90deg, rgba(242,238,232,0.82) 0%, rgba(242,238,232,0.26) 46%, transparent 100%); }
+    .e02 .body { position: relative; z-index: 4; padding: clamp(36px, 10vh, 105px) clamp(22px, 5vw, 70px) 100px; max-width: 530px; }
+    .e02 .kr-line { font-family: "JetBrains Mono", monospace; font-size: 11px; letter-spacing: 0.16em; color: #7a7065; margin-bottom: 18px; }
+    .e02 h1 { font-family: "Cormorant Garamond", Georgia, serif; font-size: clamp(3rem, 6vw, 5.1rem); font-weight: 400; line-height: 0.99; }
+    .e02 p { margin-top: 18px; font-size: 15px; line-height: 1.68; color: #4f4841; max-width: 39ch; }
+    .e02 .pill-in { margin-top: 26px; display: flex; background: rgba(255,255,255,0.78); backdrop-filter: blur(14px); border: 1px solid rgba(35,31,27,0.14); border-radius: 6px; padding: 5px; max-width: 400px; }
+    .e02 .pill-in input { border: none; background: transparent; padding: 10px 12px; flex: 1; outline: none; font-size: 13.5px; color: #231f1b; min-width: 0; }
+    .e02 .pill-in button { background: #231f1b; color: #f6f2eb; border: none; border-radius: 4px; padding: 10px 18px; font-size: 13px; cursor: pointer; white-space: nowrap; }
+
+    /* ===== E03: KYOTO HINOKI CYPRESS ARCHITECTURE (Kengo Kuma × BAUM) ===== */
+    .e03 { background: #e2dacd; color: #241f18; }
+    .e03 .bg-img { object-position: 75% center; }
+    .e03 .body { position: relative; z-index: 4; height: calc(100svh - 86px); padding: 0 clamp(22px, 5vw, 68px) 98px; display: grid; grid-template-columns: auto 1fr; align-items: center; gap: 34px; max-width: 620px; }
+    .e03 .v-col { writing-mode: vertical-rl; font-family: "Shippori Mincho", serif; font-size: 14px; letter-spacing: 0.3em; color: #6e583b; border-right: 1px solid rgba(36,31,24,0.18); padding-right: 18px; height: 220px; display: flex; align-items: center; }
+    .e03 h1 { font-family: "Shippori Mincho", "Cormorant Garamond", serif; font-size: clamp(2.6rem, 5vw, 4.3rem); font-weight: 400; line-height: 1.12; }
+    .e03 p { margin-top: 16px; font-size: 14.5px; line-height: 1.72; color: #4c4235; max-width: 37ch; }
+    .e03 .cta { margin-top: 24px; display: inline-block; border: 1px solid #241f18; color: #241f18; padding: 11px 24px; font-size: 13px; letter-spacing: 0.08em; text-transform: uppercase; transition: all 180ms; }
+    .e03 .cta:hover { background: #241f18; color: #f6f2ea; }
+
+    /* ===== E04: NANYANG PERANAKAN MODERNISM (Singapore & Malaysia Heritage) ===== */
+    .e04 { background: #e8e0d2; color: #1d261f; }
+    .e04 .bg-img { object-position: 70% center; }
+    .e04 .scrim { position: absolute; inset: 0; z-index: 1; background: linear-gradient(100deg, rgba(244,239,229,0.88) 0%, rgba(244,239,229,0.44) 46%, transparent 100%); }
+    .e04 .body { position: relative; z-index: 4; padding: clamp(32px, 8vh, 88px) clamp(22px, 5vw, 68px) 100px; max-width: 560px; }
+    .e04 .tag { display: inline-flex; align-items: center; gap: 8px; font-family: "JetBrains Mono", monospace; font-size: 11px; letter-spacing: 0.12em; color: #195e49; margin-bottom: 16px; }
+    .e04 h1 { font-family: "Cormorant Garamond", "Noto Serif SC", serif; font-size: clamp(2.9rem, 5.8vw, 4.9rem); font-weight: 600; line-height: 1.0; color: #152b22; }
+    .e04 p { margin-top: 18px; font-size: 15px; line-height: 1.68; color: #38463e; max-width: 40ch; }
+    .e04 .cta-row { margin-top: 26px; display: flex; gap: 12px; flex-wrap: wrap; align-items: center; }
+    .e04 .cta { background: #195e49; color: #faf8f2; padding: 13px 26px; border-radius: 4px; font-size: 14px; font-weight: 600; }
+    .e04 .sub-cta { border-bottom: 1px solid #195e49; color: #195e49; font-size: 13.5px; font-weight: 600; padding-bottom: 2px; }
+
+    /* ===== E05: BANGKOK RAKXA LIMESTONE & BRONZE SANCTUARY ===== */
+    .e05 { background: #d8d0c3; color: #231f1a; }
+    .e05 .bg-img { object-position: 70% 60%; }
+    .e05 .scrim { position: absolute; inset: 0; z-index: 1; background: linear-gradient(90deg, rgba(235,229,218,0.82) 0%, rgba(235,229,218,0.22) 50%, transparent 100%); }
+    .e05 .body { position: relative; z-index: 4; padding: clamp(36px, 9vh, 96px) clamp(22px, 5vw, 68px) 100px; max-width: 540px; }
+    .e05 h1 { font-family: "Cormorant Garamond", Georgia, serif; font-size: clamp(3rem, 5.8vw, 5rem); font-weight: 500; line-height: 1.0; }
+    .e05 p { margin-top: 18px; font-size: 15px; line-height: 1.68; color: #453d34; max-width: 39ch; }
+    .e05 .bronze-rule { width: 56px; height: 2px; background: #936b38; margin: 22px 0; }
+    .e05 .cta { display: inline-block; background: #2d251c; color: #f6efe3; padding: 13px 28px; font-size: 13.5px; letter-spacing: 0.05em; }
+
+    /* ===== E06: TAIPEI SMOKED-GLASS TEA HOUSE (Cha Cha Thé × 22 Design) ===== */
+    .e06 { background: #9c9b97; color: #171716; }
+    .e06 .bg-img { object-position: 68% center; }
+    .e06 .scrim { position: absolute; inset: 0; z-index: 1; background: linear-gradient(90deg, rgba(226,224,218,0.84) 0%, rgba(226,224,218,0.26) 48%, transparent 100%); }
+    .e06 .body { position: relative; z-index: 4; padding: clamp(32px, 9vh, 92px) clamp(22px, 5vw, 68px) 100px; max-width: 550px; }
+    .e06 .tw-head { display: flex; align-items: center; gap: 10px; font-family: "Noto Serif SC", serif; font-size: 13px; letter-spacing: 0.16em; color: #5b5346; margin-bottom: 16px; }
+    .e06 h1 { font-family: "Noto Serif SC", "Cormorant Garamond", serif; font-size: clamp(2.6rem, 5vw, 4.3rem); font-weight: 400; line-height: 1.1; }
+    .e06 p { margin-top: 18px; font-size: 14.5px; line-height: 1.7; color: #363532; max-width: 39ch; }
+    .e06 .cta { margin-top: 26px; display: inline-block; background: #1e1d1b; color: #edeae4; padding: 13px 26px; font-size: 13.5px; }
+
+    /* ===== E07: TOKYO KENYA HARA WHITE PORCELAIN & DEWDROP ===== */
+    .e07 { background: #f8f7f4; color: #1b1a18; }
+    .e07 .bg-img { object-position: 74% center; }
+    .e07 .body { position: relative; z-index: 4; height: calc(100svh - 86px); padding: 0 clamp(24px, 6vw, 84px) 100px; display: flex; flex-direction: column; justify-content: center; max-width: 560px; }
+    .e07 .jp-sub { font-family: "Shippori Mincho", serif; font-size: 12px; letter-spacing: 0.28em; color: #8c867e; margin-bottom: 22px; }
+    .e07 h1 { font-family: "Shippori Mincho", "Cormorant Garamond", serif; font-size: clamp(2.6rem, 4.8vw, 4.2rem); font-weight: 400; line-height: 1.15; letter-spacing: 0.01em; }
+    .e07 p { margin-top: 20px; font-size: 14.5px; line-height: 1.8; color: #5b564f; max-width: 38ch; }
+    .e07 .cta { margin-top: 30px; display: inline-flex; align-items: center; gap: 12px; font-size: 13.5px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; border-bottom: 1.5px solid #1b1a18; padding-bottom: 6px; width: fit-content; }
+
+    /* ===== E08: HONG KONG / SHANGHAI MODERN SMOKED-WALNUT APOTHECARY ===== */
+    .e08 { background: #15120f; color: #f2ebe0; }
+    .e08 .bg-img { object-position: 68% center; }
+    .e08 .scrim { position: absolute; inset: 0; z-index: 1; background: linear-gradient(90deg, rgba(18,14,11,0.92) 0%, rgba(18,14,11,0.52) 48%, rgba(18,14,11,0.08) 100%); }
+    .e08 .body { position: relative; z-index: 4; padding: clamp(36px, 9vh, 96px) clamp(22px, 5vw, 68px) 100px; max-width: 560px; }
+    .e08 .hk-top { display: inline-flex; align-items: center; gap: 10px; font-family: "Noto Serif SC", serif; font-size: 13px; letter-spacing: 0.2em; color: #cfa86e; margin-bottom: 18px; }
+    .e08 h1 { font-family: "Cormorant Garamond", "Noto Serif SC", serif; font-size: clamp(3rem, 5.8vw, 4.9rem); font-weight: 400; line-height: 1.02; }
+    .e08 p { margin-top: 18px; font-size: 15px; line-height: 1.72; color: rgba(242,235,224,0.74); max-width: 40ch; }
+    .e08 .cta { margin-top: 28px; display: inline-block; background: #cfa86e; color: #16120e; padding: 13px 28px; font-size: 13.5px; font-weight: 600; letter-spacing: 0.04em; }
+
+    /* ===== E09: SONG INK-WASH SILK & CELADON JADE ===== */
+    .e09 { background: #f1eee7; color: #1f2424; }
+    .e09 .bg-img { object-position: 70% center; }
+    .e09 .body { position: relative; z-index: 4; height: calc(100svh - 86px); padding: 0 clamp(22px, 5vw, 72px) 98px; display: flex; align-items: center; gap: 32px; }
+    .e09 .v-poem { writing-mode: vertical-rl; font-family: "Noto Serif SC", serif; font-size: 15px; letter-spacing: 0.34em; color: #465757; border-left: 1px solid rgba(31,36,36,0.18); padding-left: 16px; }
+    .e09 .copy { max-width: 490px; }
+    .e09 h1 { font-family: "Cormorant Garamond", "Noto Serif SC", serif; font-size: clamp(2.9rem, 5.6vw, 4.8rem); font-weight: 500; line-height: 1.02; }
+    .e09 p { margin-top: 18px; font-size: 15px; line-height: 1.72; color: #49504f; max-width: 38ch; }
+    .e09 .cta { margin-top: 26px; display: inline-block; background: #2c4340; color: #f4f1ea; padding: 13px 26px; font-size: 13.5px; }
+
+    /* ===== E10: KL / SINGAPORE MODERN FAMILY MORNING PORTRAIT ===== */
+    .e10 { background: #d6c9b8; color: #201a15; }
+    .e10 .bg-img { object-position: 68% 35%; }
+    .e10 .scrim { position: absolute; inset: 0; z-index: 1; background: linear-gradient(90deg, rgba(232,222,208,0.86) 0%, rgba(232,222,208,0.34) 46%, transparent 100%); }
+    .e10 .body { position: relative; z-index: 4; height: calc(100svh - 86px); padding: 0 clamp(22px, 5vw, 68px) 100px; display: flex; flex-direction: column; justify-content: center; max-width: 530px; }
+    .e10 .fam-kicker { font-family: "Noto Serif SC", serif; font-size: 13px; letter-spacing: 0.14em; color: #8c4a2b; margin-bottom: 14px; }
+    .e10 h1 { font-family: "Cormorant Garamond", Georgia, serif; font-size: clamp(2.9rem, 5.6vw, 4.8rem); font-weight: 500; line-height: 1.0; }
+    .e10 p { margin-top: 18px; font-size: 15.5px; line-height: 1.65; color: #3c3229; max-width: 39ch; }
+    .e10 .cta { margin-top: 26px; display: inline-block; background: #8c4a2b; color: #faf6f0; padding: 13px 28px; border-radius: 999px; font-size: 14px; font-weight: 600; width: fit-content; }
+
+    /* ===== FLOATING STUDIO BAR & CAPTION ===== */
+    .studio-caption {
+      position: fixed; top: 14px; left: 50%; transform: translateX(-50%); z-index: 45;
+      background: rgba(20,19,17,0.78); backdrop-filter: blur(10px); color: #f5f2ec;
+      font-family: "JetBrains Mono", monospace; font-size: 11px; padding: 5px 14px; border-radius: 999px;
+      border: 1px solid rgba(255,255,255,0.16); white-space: nowrap; pointer-events: none;
+    }
+    .studio-bar {
+      position: fixed; left: 50%; bottom: 16px; transform: translateX(-50%); z-index: 50;
+      display: flex; align-items: center; gap: 5px; padding: 7px 10px;
+      background: rgba(20,19,17,0.88); backdrop-filter: blur(16px); border: 1px solid rgba(255,255,255,0.16);
+      border-radius: 999px; color: #f5f2ec; box-shadow: 0 14px 38px rgba(0,0,0,0.42); max-width: calc(100vw - 18px); overflow-x: auto;
+    }
+    .studio-bar button { background: transparent; color: rgba(245,242,236,0.74); border: none; border-radius: 999px; padding: 7px 10px; font-size: 12px; font-weight: 600; cursor: pointer; white-space: nowrap; }
+    .studio-bar button:hover { color: #fff; background: rgba(255,255,255,0.1); }
+    .studio-bar button.on { background: #f5f2ec; color: #141311; }
+    .studio-bar .sep { width: 1px; height: 18px; background: rgba(255,255,255,0.18); flex-shrink: 0; }
+
+    /* Grid + Reference Modal */
+    .modal { position: fixed; inset: 0; z-index: 60; background: #141311; color: #f5f2ec; padding: 28px clamp(16px, 4vw, 48px) 90px; overflow-y: auto; display: none; }
+    .modal.open { display: block; }
+    .m-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 22px; gap: 12px; }
+    .m-close { background: #f5f2ec; color: #141311; border: none; border-radius: 999px; padding: 8px 16px; font-weight: 700; cursor: pointer; }
+    .g-cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); gap: 18px; }
+    .g-card { border: 1px solid rgba(255,255,255,0.14); border-radius: 12px; overflow: hidden; cursor: pointer; background: #1c1a17; transition: transform 180ms, border-color 180ms; }
+    .g-card:hover { transform: translateY(-3px); border-color: #cfa86e; }
+    .g-card img { width: 100%; aspect-ratio: 16/9; object-fit: cover; display: block; }
+    .g-card .gi { padding: 13px 15px; }
+    .g-card .gn { font-family: "JetBrains Mono", monospace; font-size: 11px; color: #cfa86e; }
+    .g-card .gt { font-size: 15px; font-weight: 600; margin-top: 3px; }
+    .g-card .gd { font-size: 12.5px; color: rgba(245,242,236,0.68); margin-top: 4px; line-height: 1.45; }
+    .g-card .gr { font-size: 11.5px; color: #9adcb6; margin-top: 6px; }
+  </style>
+</head>
+<body>
+  <div class="studio-caption" id="capBar">E01 / 10 · Song Ru-Ware &amp; Jade (To Summer 观夏 · Xin Zhongshi)</div>
+
+  <main class="stage">
+    <!-- E01 -->
+    <section class="variant e01 active" data-name="E01 / 10 · Song Ru-Ware &amp; Jade (To Summer 观夏 · Xin Zhongshi)">
+      <img class="bg-img" src="./img/e01.jpg" alt="Song Ru-ware celadon vessel, Hetian jade stone and amber herbal vial" />
+      <div class="scrim"></div>
+      <nav class="e-nav"><span class="e-brand"><span class="seal">明</span>CLEARERMED · 明醫</span><div class="e-links"><a href="../">驗血解讀</a><a href="../">2026 體檢比價</a><a href="../">診所合作</a></div><a href="../">免費開始 →</a></nav>
+      <div class="body">
+        <div class="v-rail v-rail-hide-sm">先明其數 · 後定所醫</div>
+        <div class="copy">
+          <div class="cjk">清醫預檢 · MALAYSIA &amp; SINGAPORE</div>
+          <h1>Understand your body with quiet clarity.</h1>
+          <p>Decode blood biomarkers locally in your browser, compare Malaysia &amp; Singapore screening costs transparently, and verify official NPRA, MDA &amp; HSA codes before spending.</p>
+          <a class="cta" href="../">Open Free Pre-Check · 免費預檢 →</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- E02 -->
+    <section class="variant e02" data-name="E02 / 10 · Seoul Hanok Alabaster (Nonfiction × Sulwhasoo Bukchon)">
+      <img class="bg-img" src="./img/e02.jpg" alt="Frosted alabaster bottle, botanical ginseng root and river stones on hanok stone table" />
+      <div class="scrim"></div>
+      <nav class="e-nav"><span class="e-brand">CLEARERMED</span><div class="e-links"><a href="../">Biomarkers</a><a href="../">MY / SG Prices</a><a href="../">Registry</a></div><a href="../">Start Free →</a></nav>
+      <div class="body">
+        <div class="kr-line">SEOUL APOTHECARY CLARITY · ZERO DATA UPLOADED</div>
+        <h1>Calm science for everyday health.</h1>
+        <p>Before booking an RM400 or S$410 blood screening, decode your existing lab numbers and see what national programs and verified labs actually charge.</p>
+        <form class="pill-in" onsubmit="event.preventDefault(); location.href='../';">
+          <input type="text" placeholder="Enter HbA1c, LDL, or MAL code..." aria-label="Enter lab value" />
+          <button type="submit">Decode</button>
+        </form>
+      </div>
+    </section>
+
+    <!-- E03 -->
+    <section class="variant e03" data-name="E03 / 10 · Kyoto Hinoki Cypress Architecture (Kengo Kuma × BAUM)">
+      <img class="bg-img" src="./img/e03.jpg" alt="Japanese hinoki cypress timber slats casting golden morning light over glass carafe" />
+      <nav class="e-nav"><span class="e-brand"><span class="seal">清</span>ClearerMed</span><div class="e-links"><a href="../">Blood Decoder</a><a href="../">Screening Audit</a><a href="../">For Clinics</a></div><span style="font-size:12px;opacity:.7;">EN · 中文 · BM</span></nav>
+      <div class="body">
+        <div class="v-col v-rail-hide-sm">健診の透明性・未病の知</div>
+        <div>
+          <h1>Stillness before every medical decision.</h1>
+          <p>An independent browser-local pre-health workbench for Malaysia and Singapore — zero accounts, zero hospital upsells, zero data stored.</p>
+          <a class="cta" href="../">Begin Free Check</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- E04 -->
+    <section class="variant e04" data-name="E04 / 10 · Nanyang Peranakan Modernism (Singapore &amp; Malaysia Heritage)">
+      <img class="bg-img" src="./img/e04.jpg" alt="Emerald Peranakan ceramic tile coaster with golden tea on sunlit cream terrazzo" />
+      <div class="scrim"></div>
+      <nav class="e-nav"><span class="e-brand"><span class="seal solid">明</span>ClearerMed</span><div class="e-links"><a href="../">Blood Decoder</a><a href="../">MY vs SG Screening</a><a href="../">NPRA / HSA</a><a href="../">For Clinics</a></div><a href="../" style="color:#195e49;font-weight:600;">Start Free</a></nav>
+      <div class="body">
+        <div class="tag">BUILT FOR MALAYSIA &amp; SINGAPORE · 100% PRIVATE</div>
+        <h1>Clear health math, closer to home.</h1>
+        <p>From RM94 Pathlab promos and S$5 Singapore Screen for Life to verifying NPRA MAL &amp; HSA codes — know the honest numbers before you walk into a clinic.</p>
+        <div class="cta-row"><a class="cta" href="../">Check My Numbers Free</a><a class="sub-cta" href="../">Compare 2026 Lab Prices →</a></div>
+      </div>
+    </section>
+
+    <!-- E05 -->
+    <section class="variant e05" data-name="E05 / 10 · Bangkok Rakxa Sanctuary (PAÑPURI × Tropical Limestone)">
+      <img class="bg-img" src="./img/e05.jpg" alt="Bangkok limestone courtyard reflection pool with hammered bronze bowl and lotus petal" />
+      <div class="scrim"></div>
+      <nav class="e-nav"><span class="e-brand">CLEARERMED</span><div class="e-links"><a href="../">Biomarkers</a><a href="../">Screening Guide</a><a href="../">Clinics</a></div><a href="../">Try Free →</a></nav>
+      <div class="body">
+        <h1>Preventive care that feels restorative.</h1>
+        <div class="bronze-rule"></div>
+        <p>Translate confusing lab ranges into calm next steps, compare Southeast Asia screening packages transparently, and verify authentic wellness products in seconds.</p>
+        <a class="cta" href="../" style="margin-top:26px;">OPEN FREE PRE-CHECK</a>
+      </div>
+    </section>
+
+    <!-- E06 -->
+    <section class="variant e06" data-name="E06 / 10 · Taipei Smoked-Glass Tea Atelier (Cha Cha Thé × 22 Design)">
+      <img class="bg-img" src="./img/e06.jpg" alt="Smoked glass oolong tea pitcher and dark stoneware cup on architectural concrete" />
+      <div class="scrim"></div>
+      <nav class="e-nav"><span class="e-brand">CLEARERMED · 清醫</span><div class="e-links"><a href="../">解讀指標</a><a href="../">檢驗比價</a><a href="../">認證查詢</a></div><a href="../">進入工具 →</a></nav>
+      <div class="body">
+        <div class="tw-head"><span class="seal">清</span><span>獨立預檢 · 不上傳個人病歷</span></div>
+        <h1>Read every blood marker clearly, before paying.</h1>
+        <p>Designed with Taiwanese studio restraint: pure architectural clarity for comparing MY/SG screening panels, CGM sensor costs, and official registry numbers.</p>
+        <a class="cta" href="../">Launch Free Workbench →</a>
+      </div>
+    </section>
+
+    <!-- E07 -->
+    <section class="variant e07" data-name="E07 / 10 · Tokyo White Porcelain &amp; Dewdrop (Kenya Hara × Shiseido)">
+      <img class="bg-img" src="./img/e07.jpg" alt="White unglazed Japanese porcelain sphere and glass pipette with water dewdrop on rice paper" />
+      <nav class="e-nav"><span class="e-brand">ClearerMed</span><div class="e-links"><a href="../">Blood Decoder</a><a href="../">2026 Audit</a><a href="../">Registries</a></div><span style="font-size:12px;color:#8c867e;">ZERO PII</span></nav>
+      <div class="body">
+        <div class="jp-sub">PURE DIAGNOSTIC CLARITY · 0 BYTES UPLOADED</div>
+        <h1>Nothing unnecessary. Only the truth in your numbers.</h1>
+        <p>Browser-local biomarker interpretation anchored in MOH Malaysia, Singapore HealthHub &amp; WHO guidelines — paired with unbiased 2026 screening price transparency.</p>
+        <a class="cta" href="../">Enter Free Pre-Check <span>→</span></a>
+      </div>
+    </section>
+
+    <!-- E08 -->
+    <section class="variant e08" data-name="E08 / 10 · Modern HK / Shanghai Apothecary (Walnut &amp; Brass Balance)">
+      <img class="bg-img" src="./img/e08.jpg" alt="Brushed brass apothecary balance scale and glass vial before smoked walnut drawers" />
+      <div class="scrim"></div>
+      <nav class="e-nav"><span class="e-brand"><span class="seal solid">醫</span>CLEARERMED</span><div class="e-links"><a href="../">Blood Decoder</a><a href="../">Screening Costs</a><a href="../">NPRA / HSA</a></div><a href="../" style="color:#cfa86e;">Open Free →</a></nav>
+      <div class="body">
+        <div class="hk-top"><span>現代藥房精準尺度 · PRECISION APOTHECARY</span></div>
+        <h1>Measure the truth before you buy the cure.</h1>
+        <p>We weigh lab prices, blood reference thresholds, and official government supplement registrations with apothecary precision — free and private on your own device.</p>
+        <a class="cta" href="../">Start Free Pre-Check →</a>
+      </div>
+    </section>
+
+    <!-- E09 -->
+    <section class="variant e09" data-name="E09 / 10 · Song Ink-Wash Silk &amp; Celadon Jade (Poetic New-Chinese)">
+      <img class="bg-img" src="./img/e09.jpg" alt="Backlit ivory silk ink-wash mountain silhouette with smooth celadon jade stone" />
+      <nav class="e-nav"><span class="e-brand"><span class="seal">明</span>ClearerMed · 明醫</span><div class="e-links"><a href="../">血檢解讀</a><a href="../">價格對照</a><a href="../">批文查驗</a></div><a href="../">免費使用 →</a></nav>
+      <div class="body">
+        <div class="copy">
+          <h1>Peace of mind begins with knowing.</h1>
+          <p>A serene, independent pre-health guide for Southeast Asia — decode HbA1c, cholesterol, and uric acid locally, compare fair clinic costs, and verify authentic health products.</p>
+          <a class="cta" href="../">Begin Free Check · 開始預檢</a>
+        </div>
+        <div class="v-poem v-rail-hide-sm">防微杜漸 · 心明眼亮</div>
+      </div>
+    </section>
+
+    <!-- E10 -->
+    <section class="variant e10" data-name="E10 / 10 · KL &amp; SG Tropical Family Morning (Warm Human Resonance)">
+      <img class="bg-img" src="./img/e10.jpg" alt="Malaysian/Singaporean mother and adult son sharing morning tea by louvered timber doors" />
+      <div class="scrim"></div>
+      <nav class="e-nav"><span class="e-brand"><span class="seal solid">明</span>ClearerMed</span><div class="e-links"><a href="../">Blood Decoder</a><a href="../">MY/SG Screening</a><a href="../">For Clinics</a></div><a href="../" style="font-weight:600;color:#8c4a2b;">Free Check →</a></nav>
+      <div class="body">
+        <div class="fam-kicker">FOR YOU &amp; YOUR PARENTS · MALAYSIA &amp; SINGAPORE</div>
+        <h1>Care for the people you love, without the guesswork.</h1>
+        <p>Decode mum and dad's blood reports in plain language, compare honest RM94 to S$410 screening options, and verify every supplement bottle against official NPRA &amp; HSA registries.</p>
+        <a class="cta" href="../">Check Their Numbers Free →</a>
+      </div>
+    </section>
+  </main>
+
+  <div class="studio-bar" role="navigation" aria-label="Switch Eastern hero variant">
+    <button id="btnGrid" type="button">All 10 Grid &amp; Refs</button>
+    <span class="sep"></span>
+    <button data-go="0" class="on">E01</button>
+    <button data-go="1">E02</button>
+    <button data-go="2">E03</button>
+    <button data-go="3">E04</button>
+    <button data-go="4">E05</button>
+    <button data-go="5">E06</button>
+    <button data-go="6">E07</button>
+    <button data-go="7">E08</button>
+    <button data-go="8">E09</button>
+    <button data-go="9">E10</button>
+    <span class="sep"></span>
+    <button id="btnPrev" type="button">←</button>
+    <button id="btnNext" type="button">→</button>
+  </div>
+
+  <div class="modal" id="gridModal">
+    <div class="m-head">
+      <div><strong style="font-size:18px;">ClearerMed — 10 Contemporary Eastern Directions &amp; Brand References</strong> <span style="opacity:.65;font-size:13px;margin-left:8px;">Click any direction to inspect full-screen</span></div>
+      <button id="btnClose" class="m-close" type="button">Close</button>
+    </div>
+    <div class="g-cards" id="gridCards"></div>
+  </div>
+
+  <script>
+    (function () {
+      const variants = Array.from(document.querySelectorAll(".variant"));
+      const btns = Array.from(document.querySelectorAll("[data-go]"));
+      const cap = document.getElementById("capBar");
+      let cur = 0;
+
+      const REFS = [
+        ["01", "Song Ru-Ware & Jade (Xin Zhongshi)", "Pale sky-blue Ru celadon, carved Hetian jade & vertical CJK rail", "Ref: To Summer (观夏) Shanghai · Song Ceramic Minimalism"],
+        ["02", "Seoul Hanok Alabaster", "Frosted glass, white botanical root & hanji daylight minimalism", "Ref: Nonfiction Seoul · Sulwhasoo Bukchon Flagship · Dorimsong"],
+        ["03", "Kyoto Hinoki Cypress", "Rhythmic hinoki timber light bands & vertical Japanese typography", "Ref: Kengo Kuma Architecture · BAUM Japan · Muji Labo"],
+        ["04", "Nanyang Peranakan Modernism", "Emerald Peranakan tile, dark teak louvres & sunlit cream terrazzo", "Ref: Else KL · Tiong Bahru Singapore · Contemporary Straits Heritage"],
+        ["05", "Bangkok Rakxa Sanctuary", "Limestone reflection pool, hammered bronze & floating lotus calm", "Ref: Rakxa Integrative Wellness Bangkok · PAÑPURI · Harnn"],
+        ["06", "Taipei Smoked-Glass Tea Atelier", "Smoked amber glass oolong & raw concrete gallery restraint", "Ref: Cha Cha Thé Taipei · 22 Design Studio · Boven Magazine"],
+        ["07", "Tokyo White Porcelain & Dewdrop", "White-on-white tactile rice paper & glass pipette precision", "Ref: Kenya Hara (White) · Shiseido Ginza Flagship"],
+        ["08", "HK / Shanghai Modern Apothecary", "Smoked walnut drawers, brushed brass balance scale & amber vial", "Ref: Documents (闻献) · Contemporary HK/SH Luxury Herbalist"],
+        ["09", "Song Ink-Wash Silk & Jade", "Backlit sheer raw silk mountain silhouette & translucent celadon jade", "Ref: Song Shan-Shui Aesthetics · Songmont Editorial"],
+        ["10", "KL & SG Tropical Family Morning", "Authentic 35mm portrait of mother & adult son sharing morning tea", "Ref: Monocle Asia · Kinfolk Southeast Asia Tropical Modernism"]
+      ];
+
+      function show(idx) {
+        cur = (idx + variants.length) % variants.length;
+        variants.forEach((v, i) => v.classList.toggle("active", i === cur));
+        btns.forEach((b, i) => b.classList.toggle("on", i === cur));
+        cap.textContent = variants[cur].dataset.name;
+        history.replaceState(null, "", "#e" + String(cur + 1).padStart(2, "0"));
+      }
+
+      btns.forEach(b => b.addEventListener("click", () => show(Number(b.dataset.go))));
+      document.getElementById("btnPrev").addEventListener("click", () => show(cur - 1));
+      document.getElementById("btnNext").addEventListener("click", () => show(cur + 1));
+      document.addEventListener("keydown", e => {
+        if (e.key === "ArrowRight") show(cur + 1);
+        if (e.key === "ArrowLeft") show(cur - 1);
+        if (e.key === "Escape") document.getElementById("gridModal").classList.remove("open");
+      });
+
+      const gc = document.getElementById("gridCards");
+      gc.innerHTML = REFS.map(([num, title, desc, ref], i) =>
+        `<div class="g-card" data-pick="${i}"><img src="./img/e${num}.jpg" alt="${title}" loading="lazy" /><div class="gi"><div class="gn">EASTERN E${num}</div><div class="gt">${title}</div><div class="gd">${desc}</div><div class="gr">${ref}</div></div></div>`
+      ).join("");
+      gc.querySelectorAll("[data-pick]").forEach(card => {
+        card.addEventListener("click", () => { show(Number(card.dataset.pick)); document.getElementById("gridModal").classList.remove("open"); });
+      });
+      document.getElementById("btnGrid").addEventListener("click", () => document.getElementById("gridModal").classList.add("open"));
+      document.getElementById("btnClose").addEventListener("click", () => document.getElementById("gridModal").classList.remove("open"));
+
+      const hashM = location.hash.match(/^#e(\d{1,2})$/i);
+      if (hashM) show(Math.max(0, Math.min(9, Number(hashM[1]) - 1)));
+    })();
+  </script>
+</body>
+</html>
