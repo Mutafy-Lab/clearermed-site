@@ -48,7 +48,8 @@
     ".mfy-bf-row{display:flex;gap:6px}",
     ".mfy-bf button{background:#A63E23;color:#FFFFFF;border:none;border-radius:8px;padding:8px 13px;font-weight:700;font-size:12.5px;cursor:pointer}",
     ".mfy-links{display:flex;gap:8px;flex-wrap:wrap;padding:0 10px 10px;background:#F2EFE9;font-size:11.5px;color:#655C52}",
-    ".mfy-links a{color:#245A40;font-weight:600;text-decoration:none}"
+    ".mfy-links a{color:#245A40;font-weight:600;text-decoration:none}",
+    "@media (max-width: 560px){.mfy-fab-share{display:none}.mfy-fab{padding:8px 12px;font-size:12px}.mfy-dock{right:10px;bottom:10px}}"
   ].join("");
   document.head.appendChild(style);
 
@@ -61,8 +62,8 @@
   box.className = "mfy-box";
   box.innerHTML = [
     '<div class="mfy-bh"><span>ClearerMed Instant Help (No Login)</span><button id="mfyClose" style="background:none;border:none;color:#94a3b8;font-size:16px;cursor:pointer" type="button">×</button></div>',
-    '<div class="mfy-bm" id="mfyMsgs"><div class="mfy-msg agent">Ask about MY/SG health screening prices, HbA1c/lipid ranges, NPRA/HSA verification, or free white-label clinic links — leave your WhatsApp/Telegram/email for a reply.</div></div>',
-    '<div class="mfy-bf"><input id="mfyHandle" placeholder="Optional: WhatsApp / Telegram / LINE / Email" /><div class="mfy-bf-row"><input id="mfyInput" placeholder="Type your question or SKU..." /><button id="mfySend" type="button">Send</button></div></div>',
+    '<div class="mfy-bm" id="mfyMsgs"><div class="mfy-msg agent">Ask about MY/SG health screening prices, parents checkups, or NPRA/HSA verification — leave your WhatsApp/Telegram/email for a reply.</div></div>',
+    '<div class="mfy-bf"><input id="mfyHandle" placeholder="Optional: WhatsApp / Telegram / LINE / Email" /><div class="mfy-bf-row"><input id="mfyInput" placeholder="Ask a question (e.g. parents checkup price)..." /><button id="mfySend" type="button">Send</button></div></div>',
     '<div class="mfy-links"><a id="mfyWaShare" target="_blank" rel="noopener">Share on WhatsApp</a> · <a id="mfyXShare" target="_blank" rel="noopener">Post on X</a> · <a href="mailto:hello@clearermed.com">Email ClearerMed</a></div>'
   ].join("");
   document.body.appendChild(box);
