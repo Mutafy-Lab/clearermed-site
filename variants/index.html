@@ -1,0 +1,445 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>ClearerMed — 10 Editorial Hero Directions (Live Studio Gallery)</title>
+  <meta name="robots" content="noindex, nofollow" />
+  <link rel="icon" type="image/svg+xml" href="../favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body { height: 100%; background: #0e0e0d; color: #f5f2ec; font-family: "Inter", system-ui, sans-serif; -webkit-font-smoothing: antialiased; overflow: hidden; }
+    a { color: inherit; text-decoration: none; }
+    button, input { font: inherit; }
+
+    .stage { position: relative; width: 100vw; height: 100svh; overflow: hidden; }
+    .variant { position: absolute; inset: 0; opacity: 0; pointer-events: none; transition: opacity 380ms cubic-bezier(.22,1,.36,1); overflow-y: auto; }
+    .variant.active { opacity: 1; pointer-events: auto; z-index: 2; }
+
+    /* Shared quiet topbar inside each hero */
+    .h-nav { position: relative; z-index: 5; display: flex; align-items: center; justify-content: space-between; padding: 26px clamp(20px, 4.5vw, 56px); font-size: 13px; letter-spacing: 0.01em; }
+    .h-logo { font-weight: 600; letter-spacing: -0.01em; font-size: 15px; display: inline-flex; align-items: center; gap: 9px; }
+    .h-links { display: flex; gap: 28px; opacity: 0.78; }
+    .h-links a:hover { opacity: 1; }
+    @media (max-width: 720px) { .h-links { display: none; } }
+
+    .bg-img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: 0; }
+
+    /* ===== V01: NORDIC TRAVERTINE SANCTUARY (Neko Health x Note Design Studio) ===== */
+    .v01 { background: #e8e2d8; color: #1c1916; }
+    .v01 .bg-img { object-position: 68% center; }
+    .v01 .scrim { position: absolute; inset: 0; z-index: 1; background: linear-gradient(90deg, rgba(242,237,229,0.78) 0%, rgba(242,237,229,0.28) 48%, rgba(242,237,229,0.02) 100%); }
+    .v01 .v01-body { position: relative; z-index: 4; height: calc(100svh - 86px); padding: 0 clamp(20px, 4.5vw, 56px) 92px; display: flex; align-items: flex-end; justify-content: space-between; gap: 28px; flex-wrap: wrap; }
+    .v01 h1 { font-family: "Instrument Serif", Georgia, serif; font-size: clamp(3.1rem, 6.8vw, 5.8rem); font-weight: 400; line-height: 0.96; letter-spacing: -0.02em; max-width: 11ch; }
+    .v01 .sub { margin-top: 18px; max-width: 38ch; font-size: 15px; line-height: 1.55; color: #3c3630; }
+    .v01 .glass-bar { background: rgba(255,255,255,0.74); backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px); border: 1px solid rgba(28,25,22,0.12); border-radius: 999px; padding: 7px 7px 7px 20px; display: flex; align-items: center; gap: 10px; min-width: min(410px, 100%); box-shadow: 0 20px 48px rgba(28,25,22,0.12); }
+    .v01 .glass-bar input { border: none; background: transparent; flex: 1; outline: none; font-size: 14px; color: #1c1916; min-width: 0; }
+    .v01 .glass-bar button { background: #1c1916; color: #faf8f5; border: none; border-radius: 999px; padding: 12px 22px; font-size: 13px; font-weight: 600; cursor: pointer; white-space: nowrap; }
+
+    /* ===== V02: OBSIDIAN PRECISION PRISM (Function Health x Swiss Horology) ===== */
+    .v02 { background: #11100f; color: #f5f0e8; }
+    .v02 .bg-img { object-position: 66% center; }
+    .v02 .scrim { position: absolute; inset: 0; z-index: 1; background: linear-gradient(105deg, rgba(14,13,12,0.88) 0%, rgba(14,13,12,0.45) 48%, rgba(14,13,12,0.1) 100%); }
+    .v02 .v02-body { position: relative; z-index: 4; padding: clamp(32px, 8vh, 84px) clamp(20px, 4.5vw, 56px) 100px; max-width: 620px; }
+    .v02 .kicker { font-family: "JetBrains Mono", monospace; font-size: 11px; letter-spacing: 0.16em; text-transform: uppercase; color: #d6b27c; margin-bottom: 18px; }
+    .v02 h1 { font-family: "Cormorant Garamond", Georgia, serif; font-size: clamp(3rem, 6.2vw, 5.2rem); font-weight: 400; line-height: 0.98; letter-spacing: -0.02em; }
+    .v02 p { margin-top: 20px; font-size: 15.5px; line-height: 1.6; color: rgba(245,240,232,0.74); max-width: 42ch; }
+    .v02 .meter { margin-top: 30px; padding: 18px 20px; border: 1px solid rgba(214,178,124,0.28); background: rgba(20,19,17,0.72); backdrop-filter: blur(14px); border-radius: 12px; }
+    .v02 .meter-head { display: flex; justify-content: space-between; font-family: "JetBrains Mono", monospace; font-size: 12px; margin-bottom: 10px; }
+    .v02 input[type="range"] { width: 100%; accent-color: #d6b27c; cursor: pointer; }
+    .v02 .cta-row { margin-top: 22px; display: flex; gap: 14px; align-items: center; }
+    .v02 .cta { background: #f5f0e8; color: #11100f; padding: 12px 24px; border-radius: 999px; font-size: 13.5px; font-weight: 600; display: inline-block; }
+
+    /* ===== V03: APOTHECARY SPLIT-BOOK (Aesop x Kinfolk Print) ===== */
+    .v03 { background: #f4efe6; color: #1f1b18; }
+    .v03-grid { display: grid; grid-template-columns: 1fr 1fr; height: 100svh; }
+    .v03-left { padding: 28px clamp(24px, 5vw, 72px) 96px; display: flex; flex-direction: column; justify-content: space-between; border-right: 1px solid #d9d0c1; }
+    .v03-right { position: relative; overflow: hidden; }
+    .v03-right img { width: 100%; height: 100%; object-fit: cover; }
+    .v03 .num { font-family: "Cormorant Garamond", serif; font-style: italic; font-size: 18px; color: #8c5a3c; margin-bottom: 14px; }
+    .v03 h1 { font-family: "Cormorant Garamond", Georgia, serif; font-size: clamp(2.8rem, 4.8vw, 4.4rem); font-weight: 500; line-height: 1.02; letter-spacing: -0.02em; }
+    .v03 p { margin-top: 18px; font-size: 15px; line-height: 1.65; color: #4f473f; max-width: 40ch; }
+    .v03 .list { margin-top: 28px; border-top: 1px solid #d9d0c1; }
+    .v03 .list a { display: flex; justify-content: space-between; padding: 14px 0; border-bottom: 1px solid #d9d0c1; font-size: 14px; font-weight: 500; transition: padding-left 180ms; }
+    .v03 .list a:hover { padding-left: 8px; color: #8c5a3c; }
+    @media (max-width: 820px) { .v03-grid { grid-template-columns: 1fr; } .v03-right { height: 42svh; order: -1; } }
+
+    /* ===== V04: FLUTED DAYLIGHT GLASS (Seed Health x Architectural Glass) ===== */
+    .v04 { background: #e7e9e3; color: #17211b; }
+    .v04 .bg-img { object-position: center; }
+    .v04 .v04-body { position: relative; z-index: 4; min-height: calc(100svh - 86px); padding: 24px clamp(20px, 5vw, 64px) 100px; display: flex; align-items: center; }
+    .v04 .lens { max-width: 560px; padding: clamp(28px, 4vw, 48px); background: rgba(250, 250, 246, 0.78); backdrop-filter: blur(24px) saturate(130%); -webkit-backdrop-filter: blur(24px) saturate(130%); border: 1px solid rgba(255,255,255,0.65); border-radius: 22px; box-shadow: 0 28px 70px rgba(23,33,27,0.14); }
+    .v04 h1 { font-family: "Space Grotesk", sans-serif; font-size: clamp(2.4rem, 4.4vw, 3.6rem); font-weight: 500; line-height: 1.04; letter-spacing: -0.03em; }
+    .v04 p { margin-top: 16px; font-size: 15px; line-height: 1.6; color: #36433b; }
+    .v04 .cta { margin-top: 24px; display: inline-flex; align-items: center; gap: 10px; background: #1e4633; color: #fff; padding: 13px 24px; border-radius: 999px; font-size: 14px; font-weight: 600; }
+
+    /* ===== V05: KYOTO CELADON & WASHI (Muji x ManyKiln Elevated) ===== */
+    .v05 { background: #f5f2eb; color: #221e1a; }
+    .v05 .bg-img { object-position: 75% center; }
+    .v05 .v05-body { position: relative; z-index: 4; padding: clamp(32px, 10vh, 110px) clamp(22px, 5vw, 72px) 100px; max-width: 560px; }
+    .v05 .lang-line { font-family: "JetBrains Mono", monospace; font-size: 11px; letter-spacing: 0.14em; color: #245a40; margin-bottom: 20px; }
+    .v05 h1 { font-family: "Instrument Serif", Georgia, serif; font-size: clamp(3rem, 5.8vw, 4.9rem); font-weight: 400; line-height: 1.0; color: #1f1b17; }
+    .v05 p { margin-top: 20px; font-size: 15.5px; line-height: 1.65; color: #4d463e; max-width: 39ch; }
+    .v05 .cta { margin-top: 28px; display: inline-block; background: #245a40; color: #faf9f6; padding: 13px 26px; border-radius: 8px; font-size: 14px; font-weight: 600; }
+    .v05 .meta { margin-top: 28px; font-size: 12.5px; color: #6e655b; border-top: 1px solid rgba(34,30,26,0.14); padding-top: 14px; max-width: 38ch; }
+
+    /* ===== V06: NEO-SWISS CLINICAL MONOGRAPH ===== */
+    .v06 { background: #e8e6e1; color: #121212; }
+    .v06 .bg-img { object-position: 72% center; filter: contrast(1.04); }
+    .v06 .scrim { position: absolute; inset: 0; z-index: 1; background: linear-gradient(90deg, rgba(235,233,228,0.92) 0%, rgba(235,233,228,0.55) 45%, rgba(235,233,228,0.02) 100%); }
+    .v06 .swiss-rule { position: relative; z-index: 4; margin: 0 clamp(20px, 4.5vw, 56px); border-top: 2px solid #121212; }
+    .v06 .v06-body { position: relative; z-index: 4; padding: 28px clamp(20px, 4.5vw, 56px) 100px; max-width: 680px; }
+    .v06 .red-bar { width: 48px; height: 4px; background: #c84628; margin-bottom: 18px; }
+    .v06 h1 { font-family: "Space Grotesk", "Inter", sans-serif; font-size: clamp(3rem, 6.8vw, 5.7rem); font-weight: 700; line-height: 0.92; letter-spacing: -0.045em; text-transform: uppercase; }
+    .v06 .grid-meta { margin-top: 26px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; border-top: 1px solid rgba(18,18,18,0.22); padding-top: 16px; max-width: 460px; font-size: 13.5px; }
+    .v06 .cta { margin-top: 26px; display: inline-block; background: #c84628; color: #fff; padding: 14px 28px; font-size: 13px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; }
+
+    /* ===== V07: WARM HUMAN EDITORIAL PORTRAIT (Kinfolk x Monocle) ===== */
+    .v07 { background: #cbbba7; color: #1d1915; }
+    .v07 .bg-img { object-position: 68% 22%; }
+    .v07 .scrim { position: absolute; inset: 0; z-index: 1; background: linear-gradient(90deg, rgba(226,214,199,0.78) 0%, rgba(226,214,199,0.22) 48%, rgba(28,22,16,0.08) 100%); }
+    .v07 .v07-body { position: relative; z-index: 4; height: calc(100svh - 86px); padding: 0 clamp(20px, 4.5vw, 56px) 104px; display: flex; flex-direction: column; justify-content: center; max-width: 540px; }
+    .v07 h1 { font-family: "Cormorant Garamond", Georgia, serif; font-size: clamp(3.1rem, 6vw, 5.2rem); font-weight: 500; line-height: 0.98; letter-spacing: -0.02em; }
+    .v07 p { margin-top: 18px; font-size: 15.5px; line-height: 1.62; color: #362e27; max-width: 38ch; }
+    .v07 .cta { margin-top: 26px; display: inline-block; background: #1d1915; color: #faf6f0; padding: 13px 26px; border-radius: 999px; font-size: 14px; font-weight: 600; width: fit-content; }
+
+    /* ===== V08: HORIZON HARDWARE KEYNOTE (Oura x Prenuvo) ===== */
+    .v08 { background: #141210; color: #f7f3ec; }
+    .v08 .bg-img { object-position: 68% 60%; }
+    .v08 .scrim { position: absolute; inset: 0; z-index: 1; background: linear-gradient(120deg, rgba(16,14,12,0.92) 0%, rgba(16,14,12,0.52) 45%, rgba(16,14,12,0.06) 100%); }
+    .v08 .v08-body { position: relative; z-index: 4; padding: clamp(36px, 9vh, 96px) clamp(20px, 4.5vw, 56px) 100px; max-width: 580px; }
+    .v08 h1 { font-family: "Space Grotesk", sans-serif; font-size: clamp(2.8rem, 5.5vw, 4.6rem); font-weight: 500; line-height: 1.02; letter-spacing: -0.03em; }
+    .v08 p { margin-top: 18px; font-size: 16px; line-height: 1.6; color: rgba(247,243,236,0.72); max-width: 40ch; }
+    .v08 .cta { margin-top: 28px; display: inline-block; background: linear-gradient(135deg, #f3e8d7, #d7b88a); color: #161310; padding: 13px 28px; border-radius: 999px; font-size: 14px; font-weight: 700; }
+
+    /* ===== V09: EMERALD BOTANICAL SPECIMEN (Interactive Biomarker Preview) ===== */
+    .v09 { background: #0f221a; color: #f3f0e8; }
+    .v09 .bg-img { object-position: 70% center; }
+    .v09 .scrim { position: absolute; inset: 0; z-index: 1; background: linear-gradient(90deg, rgba(15,34,26,0.92) 0%, rgba(15,34,26,0.45) 50%, rgba(15,34,26,0.05) 100%); }
+    .v09 .v09-body { position: relative; z-index: 4; padding: clamp(32px, 8vh, 84px) clamp(20px, 4.5vw, 56px) 100px; max-width: 560px; }
+    .v09 h1 { font-family: "Instrument Serif", Georgia, serif; font-size: clamp(3.1rem, 6vw, 5.1rem); font-weight: 400; line-height: 0.98; }
+    .v09 .pills { margin-top: 22px; display: flex; flex-wrap: wrap; gap: 8px; }
+    .v09 .pills button { background: rgba(243,240,232,0.08); color: #f3f0e8; border: 1px solid rgba(243,240,232,0.22); border-radius: 999px; padding: 8px 15px; font-size: 13px; cursor: pointer; transition: all 160ms; }
+    .v09 .pills button.on { background: #e8cf97; color: #0f221a; border-color: #e8cf97; font-weight: 600; }
+    .v09 .readout { margin-top: 16px; padding: 16px 18px; border-left: 2px solid #e8cf97; background: rgba(255,255,255,0.05); font-size: 14px; line-height: 1.55; color: #e6e2d8; }
+    .v09 .cta { margin-top: 22px; display: inline-block; background: #e8cf97; color: #0f221a; padding: 12px 24px; border-radius: 999px; font-size: 13.5px; font-weight: 700; }
+
+    /* ===== V10: TACTILE COTTON & RADICAL PRICE TRUTH ===== */
+    .v10 { background: #e9e2d5; color: #201c17; }
+    .v10 .bg-img { object-position: 70% center; }
+    .v10 .scrim { position: absolute; inset: 0; z-index: 1; background: linear-gradient(90deg, rgba(238,232,221,0.88) 0%, rgba(238,232,221,0.35) 52%, rgba(238,232,221,0.0) 100%); }
+    .v10 .v10-body { position: relative; z-index: 4; padding: clamp(28px, 7vh, 72px) clamp(20px, 4.5vw, 56px) 100px; max-width: 560px; }
+    .v10 h1 { font-family: "Cormorant Garamond", Georgia, serif; font-size: clamp(2.9rem, 5.6vw, 4.8rem); font-weight: 500; line-height: 0.98; }
+    .v10 .slip { margin-top: 22px; background: rgba(252,250,245,0.92); border: 1px solid #cfc4b0; padding: 18px 20px; font-family: "JetBrains Mono", monospace; font-size: 12.5px; box-shadow: 0 18px 40px rgba(32,28,23,0.10); }
+    .v10 .slip-row { display: flex; justify-content: space-between; padding: 7px 0; border-bottom: 1px dashed #d3c8b4; }
+    .v10 .slip-row:last-child { border-bottom: none; }
+    .v10 .cta { margin-top: 20px; display: inline-block; background: #201c17; color: #faf7f1; padding: 13px 26px; font-size: 13.5px; font-weight: 600; }
+
+    /* ===== FLOATING STUDIO GALLERY SWITCHER ===== */
+    .studio-bar {
+      position: fixed; left: 50%; bottom: 16px; transform: translateX(-50%); z-index: 50;
+      display: flex; align-items: center; gap: 6px; padding: 7px 10px;
+      background: rgba(18, 17, 16, 0.86); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
+      border: 1px solid rgba(255,255,255,0.16); border-radius: 999px; color: #f5f2ec;
+      box-shadow: 0 14px 38px rgba(0,0,0,0.42); max-width: calc(100vw - 20px); overflow-x: auto;
+    }
+    .studio-bar button {
+      background: transparent; color: rgba(245,242,236,0.72); border: none; border-radius: 999px;
+      padding: 7px 11px; font-size: 12px; font-weight: 600; cursor: pointer; white-space: nowrap;
+      transition: all 140ms;
+    }
+    .studio-bar button:hover { color: #fff; background: rgba(255,255,255,0.1); }
+    .studio-bar button.on { background: #f5f2ec; color: #121110; }
+    .studio-bar .sep { width: 1px; height: 18px; background: rgba(255,255,255,0.18); flex-shrink: 0; }
+    .studio-caption {
+      position: fixed; top: 14px; left: 50%; transform: translateX(-50%); z-index: 45;
+      background: rgba(18,17,16,0.74); backdrop-filter: blur(10px); color: #f5f2ec;
+      font-family: "JetBrains Mono", monospace; font-size: 11px; padding: 5px 13px; border-radius: 999px;
+      border: 1px solid rgba(255,255,255,0.15); white-space: nowrap; pointer-events: none;
+    }
+
+    /* Overview Grid Modal */
+    .grid-modal {
+      position: fixed; inset: 0; z-index: 60; background: #121110; color: #f5f2ec;
+      padding: 28px clamp(16px, 4vw, 48px) 90px; overflow-y: auto; display: none;
+    }
+    .grid-modal.open { display: block; }
+    .grid-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 22px; }
+    .grid-cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); gap: 18px; }
+    .g-card { border: 1px solid rgba(255,255,255,0.14); border-radius: 14px; overflow: hidden; cursor: pointer; background: #1b1917; transition: transform 180ms, border-color 180ms; }
+    .g-card:hover { transform: translateY(-3px); border-color: #d6b27c; }
+    .g-card img { width: 100%; aspect-ratio: 16/9; object-fit: cover; display: block; }
+    .g-card .g-info { padding: 13px 15px; }
+    .g-card .g-num { font-family: "JetBrains Mono", monospace; font-size: 11px; color: #d6b27c; }
+    .g-card .g-title { font-size: 15px; font-weight: 600; margin-top: 3px; }
+    .g-card .g-desc { font-size: 12.5px; color: rgba(245,242,236,0.68); margin-top: 4px; line-height: 1.45; }
+  </style>
+</head>
+<body>
+  <div class="studio-caption" id="capBar">V01 / 10 · Nordic Travertine Sanctuary (Neko Health × Note Design Studio)</div>
+
+  <main class="stage">
+    <!-- V01 -->
+    <section class="variant v01 active" data-idx="0" data-name="V01 / 10 · Nordic Travertine Sanctuary (Neko Health × Note Design Studio)">
+      <img class="bg-img" src="./img/v01.jpg" alt="Sunlit Nordic travertine and frosted glass cylinder" />
+      <div class="scrim"></div>
+      <nav class="h-nav"><span class="h-logo">ClearerMed</span><div class="h-links"><a href="../">Blood Decoder</a><a href="../#workbench">2026 Prices</a><a href="../#workbench">For Clinics</a></div><a href="../" style="font-weight:600;">Start Free →</a></nav>
+      <div class="v01-body">
+        <div>
+          <h1>Clarity before the clinic.</h1>
+          <p class="sub">Decode your blood work in ten seconds, compare real Malaysia &amp; Singapore screening prices, and verify official NPRA &amp; HSA codes — completely private in your browser.</p>
+        </div>
+        <form class="glass-bar" onsubmit="event.preventDefault(); location.href='../';">
+          <input type="text" placeholder="Paste HbA1c, LDL, or MAL code..." aria-label="Biomarker or code" />
+          <button type="submit">Check Free</button>
+        </form>
+      </div>
+    </section>
+
+    <!-- V02 -->
+    <section class="variant v02" data-idx="1" data-name="V02 / 10 · Obsidian Precision Prism (Function Health × Swiss Horology)">
+      <img class="bg-img" src="./img/v02.jpg" alt="Borosilicate prism refracting warm gold light on obsidian stone" />
+      <div class="scrim"></div>
+      <nav class="h-nav"><span class="h-logo">ClearerMed</span><div class="h-links"><a href="../">Biomarkers</a><a href="../">Screening Audit</a><a href="../">Registries</a></div><a href="../">Open Tool →</a></nav>
+      <div class="v02-body">
+        <div class="kicker">Malaysia &amp; Singapore · Zero Data Uploaded</div>
+        <h1>Every marker, translated.</h1>
+        <p>Blood reports shouldn't feel like a riddle. Slide a number below to preview instant clinical ranges before you spend RM400 or S$410 on unnecessary panels.</p>
+        <div class="meter">
+          <div class="meter-head"><span>PREVIEW HbA1c</span><span id="v2Val" style="color:#d6b27c;">6.1% · Borderline (5.7–6.4%)</span></div>
+          <input id="v2Range" type="range" min="4.8" max="7.6" step="0.1" value="6.1" />
+        </div>
+        <div class="cta-row"><a class="cta" href="../">Decode Full Report Free</a><a href="../" style="font-size:13px;opacity:.78;">Compare MY/SG Prices →</a></div>
+      </div>
+    </section>
+
+    <!-- V03 -->
+    <section class="variant v03" data-idx="2" data-name="V03 / 10 · Apothecary Split-Book (Aesop × Kinfolk Print)">
+      <div class="v03-grid">
+        <div class="v03-left">
+          <div style="display:flex;justify-content:space-between;align-items:center;font-size:13.5px;"><strong style="letter-spacing:.03em;">CLEARERMED</strong><span style="opacity:.6;">MY · SG</span></div>
+          <div>
+            <div class="num">No. 01 — Preventive Clarity</div>
+            <h1>Read your own lab sheet with quiet confidence.</h1>
+            <p>An independent, browser-local reference for Malaysia and Singapore — translating blood ranges, transparent 2026 screening costs, and official registry codes without selling you a single pill.</p>
+            <div class="list">
+              <a href="../"><span>01 · Decode HbA1c, Lipids &amp; Uric Acid</span><span>→</span></a>
+              <a href="../"><span>02 · Compare Pathlab, BP, Minmed &amp; Raffles</span><span>→</span></a>
+              <a href="../"><span>03 · Verify NPRA MAL, MDA, HSA &amp; BPOM</span><span>→</span></a>
+              <a href="../"><span>04 · Free Co-Branded Link for Clinics</span><span>→</span></a>
+            </div>
+          </div>
+          <div style="font-size:12px;color:#7a6f64;">Zero account · Zero medical data sent to servers.</div>
+        </div>
+        <div class="v03-right"><img src="./img/v03.jpg" alt="Amber glass apothecary bottle, stoneware bowl, eucalyptus on travertine" /></div>
+      </div>
+    </section>
+
+    <!-- V04 -->
+    <section class="variant v04" data-idx="3" data-name="V04 / 10 · Fluted Daylight Glass (Seed Health × Architectural Optics)">
+      <img class="bg-img" src="./img/v04.jpg" alt="Sunlit fluted architectural glass refracting eucalyptus light" />
+      <nav class="h-nav"><span class="h-logo" style="background:rgba(255,255,255,.72);padding:6px 14px;border-radius:999px;">ClearerMed</span><a href="../" style="background:#17211b;color:#fff;padding:8px 16px;border-radius:999px;font-size:12.5px;font-weight:600;">Start Free</a></nav>
+      <div class="v04-body">
+        <div class="lens">
+          <h1>Read your blood work in ten seconds.</h1>
+          <p>Drop a blood-test line or check Malaysia &amp; Singapore screening costs against official MOH &amp; HealthHub ranges. Built for calm precision, never fear.</p>
+          <a class="cta" href="../">Open Free Pre-Check <span>→</span></a>
+        </div>
+      </div>
+    </section>
+
+    <!-- V05 -->
+    <section class="variant v05" data-idx="4" data-name="V05 / 10 · Kyoto Celadon & Washi (Muji × ManyKiln Elevated)">
+      <img class="bg-img" src="./img/v05.jpg" alt="Celadon ceramic bowl with clear water ripple on handmade washi paper" />
+      <nav class="h-nav"><span class="h-logo">ClearerMed</span><div class="h-links"><a href="../">Decoder</a><a href="../">Prices</a><a href="../">Registry</a><a href="../">Clinics</a></div><span style="font-size:12px;opacity:.65;">EN · 中文 · BM</span></nav>
+      <div class="v05-body">
+        <div class="lang-line">INDEPENDENT · ZERO PII · MALAYSIA &amp; SINGAPORE</div>
+        <h1>A calmer way to prepare for your health check.</h1>
+        <p>Understand every biomarker in plain English, see whether RM94 or S$5 subsidized screening already covers what you need, and verify supplement registrations in one tap.</p>
+        <a class="cta" href="../">Begin Free Pre-Check</a>
+        <div class="meta">Citing MOH Malaysia CPG, Singapore HealthHub &amp; WHO ranges. Nothing leaves your browser.</div>
+      </div>
+    </section>
+
+    <!-- V06 -->
+    <section class="variant v06" data-idx="5" data-name="V06 / 10 · Neo-Swiss Clinical Monograph (International Typographic Style)">
+      <img class="bg-img" src="./img/v06.jpg" alt="Monochrome Leica photograph of hands holding a clear glass microscope slide" />
+      <div class="scrim"></div>
+      <nav class="h-nav"><span class="h-logo" style="font-family:'Space Grotesk',sans-serif;text-transform:uppercase;letter-spacing:.08em;">ClearerMed</span><span style="font-family:'JetBrains Mono',monospace;font-size:11px;">MY / SG · ED. 2026</span></nav>
+      <div class="swiss-rule"></div>
+      <div class="v06-body">
+        <div class="red-bar"></div>
+        <h1>Know before you spend.</h1>
+        <div class="grid-meta">
+          <div><strong>01 / Blood Work</strong><br/>Browser-local HbA1c, LDL, HDL &amp; uric-acid reference audit.</div>
+          <div><strong>02 / Price Truth</strong><br/>Pathlab RM94 · Minmed S$110 · SG Screen for Life S$5.</div>
+        </div>
+        <a class="cta" href="../">Run Free Pre-Check →</a>
+      </div>
+    </section>
+
+    <!-- V07 -->
+    <section class="variant v07" data-idx="6" data-name="V07 / 10 · Morning Tea Editorial Portrait (Kinfolk × Monocle)">
+      <img class="bg-img" src="./img/v07.jpg" alt="Calm Southeast Asian woman by sunlit wooden window holding ceramic tea cup" />
+      <div class="scrim"></div>
+      <nav class="h-nav"><span class="h-logo">ClearerMed</span><div class="h-links"><a href="../">Blood Decoder</a><a href="../">Screening Guide</a><a href="../">Verify Code</a></div><a href="../" style="font-weight:600;">Try Free</a></nav>
+      <div class="v07-body">
+        <h1>Know your body without the dread.</h1>
+        <p>Whether you're checking your own annual blood report or booking a screening for your parents in KL or Singapore, we translate the numbers and prices honestly — before you walk into a clinic.</p>
+        <a class="cta" href="../">Check Your Numbers Free</a>
+      </div>
+    </section>
+
+    <!-- V08 -->
+    <section class="variant v08" data-idx="7" data-name="V08 / 10 · Horizon Hardware Keynote (Oura × Prenuvo)">
+      <img class="bg-img" src="./img/v08.jpg" alt="Brushed titanium and ceramic health wearable ring on basalt stone with amber horizon" />
+      <div class="scrim"></div>
+      <nav class="h-nav"><span class="h-logo">ClearerMed</span><div class="h-links"><a href="../">Biomarkers</a><a href="../">CGM &amp; Labs</a><a href="../">Clinics</a></div><a href="../" style="opacity:.85;">Start Free →</a></nav>
+      <div class="v08-body">
+        <h1>Preventive care, stripped of the noise.</h1>
+        <p>Compare 2026 blood panels, 14-day CGM sensor costs, and official medical-device registrations across Malaysia and Singapore in one refined browser-local workspace.</p>
+        <a class="cta" href="../">Launch Free Pre-Check</a>
+      </div>
+    </section>
+
+    <!-- V09 -->
+    <section class="variant v09" data-idx="8" data-name="V09 / 10 · Emerald Botanical Specimen (Interactive Biomarker Preview)">
+      <img class="bg-img" src="./img/v09.jpg" alt="Translucent blown glass sphere with golden droplets on deep forest emerald" />
+      <div class="scrim"></div>
+      <nav class="h-nav"><span class="h-logo">ClearerMed</span><div class="h-links"><a href="../">Decoder</a><a href="../">Screening Audit</a><a href="../">Clinics</a></div><a href="../" style="color:#e8cf97;">Free Tool →</a></nav>
+      <div class="v09-body">
+        <h1>Your numbers, made effortless.</h1>
+        <div class="pills" id="v9Pills">
+          <button class="on" data-msg="HbA1c below 5.7% is normal; 5.7%–6.4% flags early insulin resistance. Non-fasting Minmed SG tests include HbA1c in 45 min.">HbA1c</button>
+          <button data-msg="Optimal LDL is below 2.6 mmol/L; ≥3.4 mmol/L warrants a cardiovascular risk review with your GP before buying supplements.">LDL Cholesterol</button>
+          <button data-msg="MY basic lab promos start at RM94–RM110 (Pathlab); eligible Singaporeans screen for S$5 under MOH Screen for Life.">Screening Prices</button>
+          <button data-msg="Never buy unverified capsules — check Malaysia MAL numbers on NPRA QUEST3+ and devices on MDA MDAR / HSA SMDR.">NPRA / HSA Verify</button>
+        </div>
+        <div class="readout" id="v9Out">HbA1c below 5.7% is normal; 5.7%–6.4% flags early insulin resistance. Non-fasting Minmed SG tests include HbA1c in 45 min.</div>
+        <a class="cta" href="../">Open Full Free Decoder</a>
+      </div>
+    </section>
+
+    <!-- V10 -->
+    <section class="variant v10" data-idx="9" data-name="V10 / 10 · Tactile Cotton & Radical Price Truth (Letterpress Editorial)">
+      <img class="bg-img" src="./img/v10.jpg" alt="Raw linen table with blank cotton card, brass caliper and glass lens" />
+      <div class="scrim"></div>
+      <nav class="h-nav"><span class="h-logo">ClearerMed</span><div class="h-links"><a href="../">Price Audit</a><a href="../">Blood Decoder</a><a href="../">Verify Code</a></div><a href="../" style="font-weight:600;">Open Free →</a></nav>
+      <div class="v10-body">
+        <h1>Same blood test. Six times the price.</h1>
+        <div class="slip">
+          <div class="slip-row"><span>MY Pathlab Basic Promo (50 tests)</span><strong>RM94 – RM110</strong></div>
+          <div class="slip-row"><span>MY BP Healthcare Basic / Exec</span><strong>RM100 – RM2,500</strong></div>
+          <div class="slip-row"><span>SG MOH Screen for Life (Eligible)</span><strong>S$0 – S$5</strong></div>
+          <div class="slip-row"><span>SG Minmed Non-Fasting / Raffles</span><strong>S$110 – S$4,000+</strong></div>
+        </div>
+        <a class="cta" href="../">Compare &amp; Decode Your Lab Free →</a>
+      </div>
+    </section>
+  </main>
+
+  <!-- Floating Bottom Studio Switcher -->
+  <div class="studio-bar" id="studioBar" role="navigation" aria-label="Switch hero variant">
+    <button id="btnGrid" type="button">All 10 Grid</button>
+    <span class="sep"></span>
+    <button data-go="0" class="on">01</button>
+    <button data-go="1">02</button>
+    <button data-go="2">03</button>
+    <button data-go="3">04</button>
+    <button data-go="4">05</button>
+    <button data-go="5">06</button>
+    <button data-go="6">07</button>
+    <button data-go="7">08</button>
+    <button data-go="8">09</button>
+    <button data-go="9">10</button>
+    <span class="sep"></span>
+    <button id="btnPrev" type="button">←</button>
+    <button id="btnNext" type="button">→</button>
+  </div>
+
+  <!-- Overview Grid Modal -->
+  <div class="grid-modal" id="gridModal">
+    <div class="grid-head">
+      <div><strong style="font-size:18px;">ClearerMed — 10 Hero Art Directions</strong> <span style="opacity:.6;font-size:13px;margin-left:8px;">Click any card to preview full-screen</span></div>
+      <button id="btnCloseGrid" style="background:#f5f2ec;color:#121110;border:none;border-radius:999px;padding:8px 16px;font-weight:700;cursor:pointer;" type="button">Close</button>
+    </div>
+    <div class="grid-cards" id="gridCards"></div>
+  </div>
+
+  <script>
+    (function () {
+      const variants = Array.from(document.querySelectorAll(".variant"));
+      const btns = Array.from(document.querySelectorAll("[data-go]"));
+      const cap = document.getElementById("capBar");
+      let cur = 0;
+
+      const META = [
+        ["01", "Nordic Travertine Sanctuary", "Neko Health × Note Design Studio · Full-bleed sunlit stone + frosted pill input"],
+        ["02", "Obsidian Precision Prism", "Function Health × Swiss Horology · Dark caustic prism + live HbA1c spectrum slider"],
+        ["03", "Apothecary Split-Book", "Aesop × Kinfolk · 50/50 parchment print layout + amber dropper still-life"],
+        ["04", "Fluted Daylight Glass", "Seed Health × Architectural Optics · Reeded glass refraction + floating optical lens"],
+        ["05", "Kyoto Celadon & Washi", "Muji × ManyKiln Elevated · Handmade paper + celadon ripple + serene EN/中文/BM"],
+        ["06", "Neo-Swiss Clinical Monograph", "Swiss International Style · Leica B&W slide macro + bold grotesque + vermilion rule"],
+        ["07", "Morning Tea Human Editorial", "Kinfolk × Monocle · Warm 35mm SEA portrait that dissolves clinical anxiety"],
+        ["08", "Horizon Hardware Keynote", "Oura × Prenuvo · Brushed titanium wearable + amber sunrise basalt gravity"],
+        ["09", "Emerald Botanical Specimen", "Luxury Biotech · Deep emerald glass sphere + interactive live biomarker chips"],
+        ["10", "Tactile Cotton & Price Truth", "Letterpress Editorial · Linen & brass + instant RM94 vs S$5 transparent price slip"]
+      ];
+
+      function show(idx) {
+        cur = (idx + variants.length) % variants.length;
+        variants.forEach((v, i) => v.classList.toggle("active", i === cur));
+        btns.forEach((b, i) => b.classList.toggle("on", i === cur));
+        cap.textContent = variants[cur].dataset.name;
+        history.replaceState(null, "", "#v" + String(cur + 1).padStart(2, "0"));
+      }
+
+      btns.forEach(b => b.addEventListener("click", () => show(Number(b.dataset.go))));
+      document.getElementById("btnPrev").addEventListener("click", () => show(cur - 1));
+      document.getElementById("btnNext").addEventListener("click", () => show(cur + 1));
+      document.addEventListener("keydown", e => {
+        if (e.key === "ArrowRight") show(cur + 1);
+        if (e.key === "ArrowLeft") show(cur - 1);
+        if (e.key === "Escape") document.getElementById("gridModal").classList.remove("open");
+      });
+
+      // V02 interactive HbA1c slider
+      const r2 = document.getElementById("v2Range");
+      const v2 = document.getElementById("v2Val");
+      r2.addEventListener("input", () => {
+        const n = Number(r2.value);
+        const tag = n < 5.7 ? "Normal (<5.7%)" : n < 6.5 ? "Borderline (5.7–6.4%)" : "Elevated (≥6.5% · see GP)";
+        v2.textContent = `${n.toFixed(1)}% · ${tag}`;
+      });
+
+      // V09 interactive biomarker chips
+      document.querySelectorAll("#v9Pills button").forEach(btn => {
+        btn.addEventListener("click", () => {
+          document.querySelectorAll("#v9Pills button").forEach(x => x.classList.toggle("on", x === btn));
+          document.getElementById("v9Out").textContent = btn.dataset.msg;
+        });
+      });
+
+      // Build All 10 Grid Modal
+      const gc = document.getElementById("gridCards");
+      gc.innerHTML = META.map(([num, title, desc], i) =>
+        `<div class="g-card" data-pick="${i}"><img src="./img/v${num}.jpg" alt="${title}" loading="lazy" /><div class="g-info"><div class="g-num">VARIANT ${num}</div><div class="g-title">${title}</div><div class="g-desc">${desc}</div></div></div>`
+      ).join("");
+      gc.querySelectorAll("[data-pick]").forEach(card => {
+        card.addEventListener("click", () => {
+          show(Number(card.dataset.pick));
+          document.getElementById("gridModal").classList.remove("open");
+        });
+      });
+      document.getElementById("btnGrid").addEventListener("click", () => document.getElementById("gridModal").classList.add("open"));
+      document.getElementById("btnCloseGrid").addEventListener("click", () => document.getElementById("gridModal").classList.remove("open"));
+
+      const hashM = location.hash.match(/^#v(\d{1,2})$/i);
+      if (hashM) show(Math.max(0, Math.min(9, Number(hashM[1]) - 1)));
+    })();
+  </script>
+</body>
+</html>
