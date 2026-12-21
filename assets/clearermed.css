@@ -135,6 +135,7 @@ body {
   letter-spacing: 0.05em;
   padding: 2px 7px;
   border-radius: 6px;
+  white-space: nowrap;
   background: var(--bg-warm-blush);
   color: var(--warm-kiln);
   border: 1px solid color-mix(in srgb, var(--warm-kiln) 25%, transparent);
@@ -161,6 +162,8 @@ body {
   padding: 6px 11px;
   font-size: 0.8rem;
   font-weight: 600;
+  white-space: nowrap;
+  flex-shrink: 0;
   cursor: pointer;
 }
 .cm-theme-btn:hover { background: var(--bg-hover); color: var(--ink-primary); }
