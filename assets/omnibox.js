@@ -1,13 +1,13 @@
 /**
- * Mutafy Omnichannel Live Chat & Universal 1-Click Shareable Result Card PNG Dock.
+ * ClearerMed Live Chat & Universal 1-Click Shareable Result Card PNG Dock.
  * Zero login, zero phone SIM required — connects visitors directly to our live collector chat inbox
  * and turns any page into a 1-click WhatsApp / X / PNG shareable billboard.
  */
 (function () {
   "use strict";
-  if (window.__MUTAFY_OMNIBOX_LOADED__) return;
+  if (window.__CLEARERMED_OMNIBOX_LOADED__) return;
   if (/^\/admin(\/|$)/.test(window.location.pathname)) return;
-  window.__MUTAFY_OMNIBOX_LOADED__ = true;
+  window.__CLEARERMED_OMNIBOX_LOADED__ = true;
 
   function basePrefix() {
     var p = window.location.pathname;
@@ -84,7 +84,7 @@
 
   document.getElementById("mfyChatBtn").addEventListener("click", function () {
     box.classList.toggle("open");
-    if (window.MutafyTrack) window.MutafyTrack("click", "omnibox_chat_open", window.location.pathname);
+    if (window.ClearerMedTrack) window.ClearerMedTrack("click", "omnibox_chat_open", window.location.pathname);
     if (box.classList.contains("open") && apiBase) {
       fetch(apiBase + "/api/chat/thread?tid=" + encodeURIComponent(tid)).then(function (r) { return r.json(); }).then(function (d) { renderMsgs(d.messages); }).catch(function () {});
     }
@@ -139,6 +139,6 @@
     a.download = "clearermed-health-card.png";
     a.href = c.toDataURL("image/png");
     a.click();
-    if (window.MutafyTrack) window.MutafyTrack("click", "share_card_universal_png", window.location.pathname);
+    if (window.ClearerMedTrack) window.ClearerMedTrack("click", "share_card_universal_png", window.location.pathname);
   });
 })();

@@ -4,7 +4,7 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width,initial-scale=1" />
   <title>ClearerMed — Know Which Health Check You Actually Need &amp; What It Should Cost (MY &amp; SG)</title>
-  <meta name="description" content="3 taps, zero typing, zero data uploaded. Find the exact blood tests you or your parents actually need in Malaysia or Singapore, what a fair 2026 price looks like, and which clinic upsells to skip." />
+  <meta name="description" content="3 taps, zero typing, zero health records uploaded. Find the exact blood tests you or your parents actually need in Malaysia or Singapore, what a fair 2026 price looks like, and which clinic upsells to skip." />
   <link rel="canonical" href="https://clearermed.com/" />
   <meta property="og:site_name" content="ClearerMed" />
   <meta property="og:type" content="website" />
@@ -18,7 +18,7 @@
   <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Noto+Serif+SC:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=DM+Sans:wght@400;500;600;700&family=Noto+Serif+SC:wght@400;500;600&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="./assets/clearermed.css" />
   <script type="application/ld+json">
   {
@@ -81,7 +81,7 @@
         </div>
 
         <div class="hero-note">
-          <span>Zero personal data collected</span>
+          <span>Zero health records or lab uploads required</span>
           <span>·</span>
           <span>Honest MOH MY &amp; SG HealthHub guidance</span>
         </div>
@@ -96,24 +96,24 @@
         <div class="tap-group">
           <span class="tg-lbl">1. Who</span>
           <div class="tg-pills" id="grpWho">
-            <button class="chip active" data-who="parents" type="button">My Parents (55+)</button>
-            <button class="chip" data-who="myself" type="button">Myself (25–54)</button>
+            <button class="chip active" data-who="parents" type="button" aria-pressed="true">My Parents (55+)</button>
+            <button class="chip" data-who="myself" type="button" aria-pressed="false">Myself (25–54)</button>
           </div>
         </div>
         <div class="tap-group">
           <span class="tg-lbl">2. Country</span>
           <div class="tg-pills" id="grpCountry">
-            <button class="chip active" data-country="MY" type="button">Malaysia (RM)</button>
-            <button class="chip" data-country="SG" type="button">Singapore (S$)</button>
+            <button class="chip active" data-country="MY" type="button" aria-pressed="true">Malaysia (RM)</button>
+            <button class="chip" data-country="SG" type="button" aria-pressed="false">Singapore (S$)</button>
           </div>
         </div>
         <div class="tap-group">
           <span class="tg-lbl">3. Main Goal</span>
           <div class="tg-pills" id="grpGoal">
-            <button class="chip active" data-goal="annual" type="button">Yearly Checkup</button>
-            <button class="chip" data-goal="sugar" type="button">Sugar / Diabetes</button>
-            <button class="chip" data-goal="heart" type="button">BP / Cholesterol</button>
-            <button class="chip" data-goal="home" type="button">Home Monitor / CGM</button>
+            <button class="chip active" data-goal="annual" type="button" aria-pressed="true">Yearly Checkup</button>
+            <button class="chip" data-goal="sugar" type="button" aria-pressed="false">Sugar / Diabetes</button>
+            <button class="chip" data-goal="heart" type="button" aria-pressed="false">BP / Cholesterol</button>
+            <button class="chip" data-goal="home" type="button" aria-pressed="false">Home Monitor / CGM</button>
           </div>
         </div>
       </div>
@@ -204,15 +204,37 @@
       </div>
     </section>
 
-    <!-- QUIET CLINIC CO-BRAND & OPTIONAL $9 PACK -->
-    <section id="clinics" class="offer-strip">
-      <div>
-        <h3>Are you a Clinic, Pharmacist, or Want the Full Printable Family Pack?</h3>
-        <p>Clinics &amp; pharmacists can co-brand this exact free checklist for their patients at <strong>$0</strong> (<a href="mailto:clinics@clearermed.com" style="color:var(--terra);font-weight:600;">clinics@clearermed.com</a>). Families can also grab our full 15-lab printable MY/SG comparison spreadsheet &amp; home-monitor buying guide for $9.</p>
+    <!-- TRANSPARENT 4-TIER VALUE LADDER (TIER 0 -> 1 -> 2 -> 3) -->
+    <section id="clinics" class="simple-section">
+      <div class="sec-head">
+        <h2>ClearerMed Plans for Families, Clinics &amp; Pharmacists</h2>
+        <p>Start free with zero login — upgrade only if you want printable packs, annual family tracking, or a co-branded clinic desk.</p>
       </div>
-      <div style="display:flex;gap:10px;flex-wrap:wrap;">
-        <a class="btn-terra" href="https://buy.polar.sh/polar_cl_r5dRSSvBy96gA8aMPDTqVVzGlXgUaYdjHjcA10WNjn3" target="_blank" rel="noopener">Get $9 Family &amp; Clinic Pack →</a>
-        <a class="btn-outline" href="mailto:hello@clearermed.com?subject=ClearerMed%20Question">Ask ClearerMed</a>
+      <div class="verify-grid">
+        <div class="v-tile">
+          <span class="vt-tag">TIER 0 · USD $0</span>
+          <strong>Free 3-Tap Guide &amp; Regulator Check</strong>
+          <span>Unlimited browser-local MY &amp; SG checkup guidance, fair-price reference, and NPRA/MDA/HSA links.</span>
+          <a class="btn-outline" href="#finder" style="margin-top:8px;">Use Free Guide ↑</a>
+        </div>
+        <div class="v-tile" style="border-color:var(--terra);">
+          <span class="vt-tag">TIER 1 · USD $9 ONCE</span>
+          <strong>Printable Family &amp; Clinic Pack</strong>
+          <span>15-lab MY &amp; SG fair-price spreadsheet, printable parent checkup checklist, and home-monitor buying guide.</span>
+          <a class="btn-terra" href="https://buy.polar.sh/polar_cl_r5dRSSvBy96gA8aMPDTqVVzGlXgUaYdjHjcA10WNjn3" target="_blank" rel="noopener" style="margin-top:8px;">Get $9 Family Pack →</a>
+        </div>
+        <div class="v-tile">
+          <span class="vt-tag">TIER 2 · USD $29 / YEAR</span>
+          <strong>Annual Family Checkup &amp; Renewal Companion</strong>
+          <span>Quarterly MY/SG lab price updates, annual parent checkup reminders, and updated NPRA/HSA home-device shortlist.</span>
+          <a class="btn-outline" href="mailto:hello@clearermed.com?subject=ClearerMed%20Tier%202%20Annual%20Family%20Plan" style="margin-top:8px;">Request $29/yr Plan →</a>
+        </div>
+        <div class="v-tile">
+          <span class="vt-tag">TIER 3 · USD $49 / MONTH</span>
+          <strong>Clinic &amp; Pharmacy Co-Brand Desk</strong>
+          <span>Custom clinic header, QR counter poster, and pre-visit patient screening guide for MY &amp; SG clinics (free trial link available).</span>
+          <a class="btn-outline" href="mailto:hello@clearermed.com?subject=ClearerMed%20Clinic%20Co-Brand%20Desk" style="margin-top:8px;">Inquire for Clinic →</a>
+        </div>
       </div>
     </section>
 
@@ -245,7 +267,7 @@
       if (qp.get("clinic")) {
         const b = $("clinicBanner");
         b.style.display = "block";
-        b.textContent = `Free Pre-Check Guide shared by ${qp.get("clinic")}${qp.get("reg") ? " (" + qp.get("reg") + ")" : ""} · Zero personal data collected`;
+        b.textContent = `Free Pre-Check Guide shared by ${qp.get("clinic")}${qp.get("reg") ? " (" + qp.get("reg") + ")" : ""} · Zero health records uploaded`;
       }
 
       const GUIDE = {
@@ -262,30 +284,30 @@
             "Paying extra for private hospital branding on identical lab blood tubes"
           ],
           tip: "Tip: Ask if Pathlab (RM94–110 promo) or BP Healthcare includes HbA1c — if not, adding standalone HbA1c is usually only RM25–RM40. If mum/dad gets dizzy fasting, ask for a non-fasting morning slot.",
-          linkTxt: "Compare Authentic Supplements on iHerb →",
-          linkUrl: "https://my.iherb.com/"
+          linkTxt: "Check Pathlab Malaysia Basic Packages →",
+          linkUrl: "https://www.pathlab.com.my/"
         },
         "parents|SG|annual": {
           price: "S$0 – S$110",
           title: "Simple Yearly Checkup for Parents (55+) in Singapore",
           doList: [
-            "Check MOH Screen for Life FIRST — eligible Singapore citizens pay S$0 to S$5",
-            "HbA1c + Lipids + Kidney (eGFR) + Blood Pressure (45-min non-fasting options available)",
-            "Same-day digital report + free teleconsult review so you can listen in with them"
+            "Check MOH Healthier SG Screening (Screen for Life) FIRST — eligible Singapore citizens pay S$0 to S$5 for recommended diabetes, lipid, and hypertension screening",
+            "Blood Pressure, Fasting/Non-Fasting Lipids & Diabetes (HbA1c/glucose) per MOH age/interval schedule",
+            "Kidney (eGFR/urine) or liver blood tests ONLY if advised by a GP based on diabetes, hypertension, medication, or family risk"
           ],
           skipList: [
             "S$800–S$3,000 'Executive' scans when basic blood & BP markers haven't been checked recently",
             "Unnecessary 12-hour fasting if no abdominal ultrasound is booked"
           ],
-          tip: "Tip: Minmed offers 45-minute non-fasting packages starting at S$110 with a complimentary doctor review — great for elderly parents who shouldn't skip breakfast.",
-          linkTxt: "Explore Minmed SG Non-Fasting →",
-          linkUrl: "https://minmed.sg/health-screening/"
+          tip: "Tip: Check your parents' subsidized Healthier SG Screening eligibility on HealthHub first before paying out-of-pocket for private clinic bundles.",
+          linkTxt: "Check MOH HealthHub Screening Eligibility →",
+          linkUrl: "https://www.healthhub.sg/programmes/healthiersg-screening/screening-journey"
         },
         "parents|MY|sugar": {
-          price: "RM35 – RM280",
+          price: "RM35–RM60 lab (+RM250–350 opt. CGM)",
           title: "Checking Blood Sugar / Diabetes Risk (Malaysia)",
           doList: [
-            "HbA1c blood test (shows 90-day sugar average — normal <5.7%, pre-diabetes 5.7–6.4%)",
+            "HbA1c blood test (90-day sugar average — MY MOH CPG: normal <5.7%, pre-diabetes 5.7–6.2%, ≥6.3% diabetes range; confirm with a doctor)",
             "Kidney function (eGFR) & urine albumin once a year if HbA1c is borderline",
             "Optional 14-day Abbott Libre 2 CGM sensor (RM250–350) to see which local meals spike sugar"
           ],
@@ -298,11 +320,11 @@
           linkUrl: "https://www.npra.gov.my/index.php/en/consumers/information/products-search.html"
         },
         "parents|SG|sugar": {
-          price: "S$5 – S$103",
+          price: "S$0–S$5 screening (+S$95–103 opt. CGM)",
           title: "Checking Blood Sugar / Diabetes Risk (Singapore)",
           doList: [
             "MOH Screen for Life subsidized diabetes screening (S$0–S$5 for eligible citizens)",
-            "HbA1c blood panel (no fasting needed) + yearly kidney & eye check if ≥5.7%",
+            "HbA1c blood test (no fasting needed) — if diagnosed with diabetes (HbA1c ≥6.5%), ask your doctor about yearly kidney & diabetic eye screening per MOH CDMP guidelines",
             "Optional 14-day Abbott Libre 2 sensor (S$95–103) from official pharmacies/stores"
           ],
           skipList: [
@@ -362,7 +384,7 @@
           linkUrl: "https://mdar.mda.gov.my/"
         },
         "parents|SG|home": {
-          price: "S$65 – S$103",
+          price: "S$65–S$120 cuff · S$95–S$103 CGM",
           title: "Essential Home Health Monitors Worth Owning (Singapore)",
           doList: [
             "HSA-registered upper-arm digital BP cuff (Omron / Yuwell: S$65–S$120)",
@@ -384,16 +406,31 @@
       function getData() {
         const key = `${state.who}|${state.country}|${state.goal}`;
         if (GUIDE[key]) return GUIDE[key];
-        // Clean adaptation for "myself" reusing country/goal accuracy with 25-54 framing
         const base = GUIDE[`parents|${state.country}|${state.goal}`];
+        const isSG = state.country === "SG";
+        const myselfTips = {
+          annual: isSG
+            ? "For ages 25–54 in Singapore: ages 40+ qualify for MOH Healthier SG Screening (S$0–S$5); under 40, healthy adults generally only need recommended BP/risk-based screening per HealthHub rather than routine paid liver/kidney bundles unless advised by a doctor."
+            : "For ages 25–54 in Malaysia: an annual RM94–RM180 baseline covering HbA1c, Lipids, Liver & Kidney is plenty unless you have family history or symptoms — skip RM1,000+ executive bundles.",
+          sugar: isSG
+            ? "For ages 25–54 in Singapore: a standalone HbA1c test (no fasting needed) gives your 90-day glucose average, and a single 14-day Libre 2 sensor (S$95–S$103) shows how local meals move your blood sugar."
+            : "For ages 25–54 in Malaysia: a standalone HbA1c test (RM25–RM40) gives your 90-day glucose average; add a single 14-day Libre 2 sensor (RM250–RM350) only if HbA1c is borderline (≥5.7%).",
+          heart: isSG
+            ? "For ages 25–54 in Singapore: log calm morning & evening readings for 7 days on an HSA-registered upper-arm cuff (S$65–S$90) before your GP visit — it avoids white-coat clinic spikes."
+            : "For ages 25–54 in Malaysia: log calm morning & evening readings for 7 days on an MDA-registered upper-arm cuff (RM120–RM180) before your GP visit — it beats a single rushed clinic reading.",
+          home: base.tip
+        };
+        const doList = base.doList.map(item =>
+          item
+            .replace(/eligible Singapore citizens pay S\$0 to S\$5/i, "eligible Singapore citizens aged 40+ pay S$0 to S$5 (check eligibility by age)")
+            .replace(/so you can listen in with them/i, "with clear digital trend tracking")
+        );
         return {
-          price: base.price,
+          price: state.goal === "annual" && isSG ? "S$5 – S$138" : base.price,
           title: base.title.replace("Parents (55+)", "Adults (25–54)"),
-          doList: base.doList,
+          doList,
           skipList: base.skipList,
-          tip: state.who === "myself"
-            ? "For ages 25–54: Once-a-year baseline HbA1c, Lipids, Liver & Kidney is plenty unless you have family history or symptoms — don't overpay for RM1,000+ executive bundles."
-            : base.tip,
+          tip: myselfTips[state.goal] || base.tip,
           linkTxt: base.linkTxt,
           linkUrl: base.linkUrl
         };
@@ -407,9 +444,13 @@
         $("ansKicker").textContent = `${whoLbl} · ${cLbl} · ${gMap[state.goal]}`;
         $("ansTitle").textContent = d.title;
         $("ansPrice").textContent = d.price;
-        $("ansDo").innerHTML = d.doList.map(x => `<li>${x}</li>`).join("");
-        $("ansSkip").innerHTML = d.skipList.map(x => `<li>${x}</li>`).join("");
-        $("ansTip").innerHTML = `<strong>Honest Note:</strong> ${d.tip}`;
+        $("ansDo").textContent = "";
+        d.doList.forEach(x => { const li = document.createElement("li"); li.textContent = x; $("ansDo").appendChild(li); });
+        $("ansSkip").textContent = "";
+        d.skipList.forEach(x => { const li = document.createElement("li"); li.textContent = x; $("ansSkip").appendChild(li); });
+        $("ansTip").textContent = "";
+        const st = document.createElement("strong"); st.textContent = "Honest Note: ";
+        $("ansTip").append(st, document.createTextNode(d.tip));
         $("btnPartnerLink").textContent = d.linkTxt;
         $("btnPartnerLink").href = d.linkUrl;
 
@@ -421,9 +462,12 @@
         $(containerId).querySelectorAll("button").forEach(btn => {
           btn.addEventListener("click", () => {
             state[prop] = btn.getAttribute(attr);
-            $(containerId).querySelectorAll("button").forEach(x => x.classList.toggle("active", x === btn));
+            $(containerId).querySelectorAll("button").forEach(x => {
+              const on = x === btn;
+              x.classList.toggle("active", on);
+              x.setAttribute("aria-pressed", String(on));
+            });
             render();
-            if (window.MutafyTrack) window.MutafyTrack("calc", `tap_${prop}_${state[prop]}`, `${state.who}|${state.country}|${state.goal}`);
           });
         });
       }
@@ -437,14 +481,17 @@
           const w = btn.getAttribute("data-pick-who");
           if (w === "verify") {
             $("verify").scrollIntoView({ behavior: "smooth", block: "start" });
-            if (window.MutafyTrack) window.MutafyTrack("click", "hero_tap_verify", "Is a Supplement Legit");
+            if (window.ClearerMedTrack) window.ClearerMedTrack("click", "hero_tap_verify", "Is a Supplement Legit");
             return;
           }
           state.who = w;
-          $("grpWho").querySelectorAll("button").forEach(x => x.classList.toggle("active", x.getAttribute("data-who") === w));
+          $("grpWho").querySelectorAll("button").forEach(x => {
+            const on = x.getAttribute("data-who") === w;
+            x.classList.toggle("active", on);
+            x.setAttribute("aria-pressed", String(on));
+          });
           render();
           $("finder").scrollIntoView({ behavior: "smooth", block: "start" });
-          if (window.MutafyTrack) window.MutafyTrack("click", "hero_tap_" + w, w);
         });
       });
 
